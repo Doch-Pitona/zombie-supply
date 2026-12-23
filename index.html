@@ -32,18 +32,19 @@ svg{display:block}
 .rbtn.wide b{font-size:13px;font-weight:800;font-variant-numeric:tabular-nums;color:#e5c05a}
 #btn-tree{color:#8fb7e8}
 
-.res-chips{display:flex;gap:5px;min-width:0}
-.res-chip{display:flex;align-items:center;gap:6px;padding:4px 8px 4px 5px;border-radius:4px;background:rgba(20,28,38,.92);border:1px solid #26323f;min-width:118px}
-.res-ico{width:26px;height:26px;border-radius:4px;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:#121a23;border:1px solid #2b3948}
-.res-ico svg{width:17px;height:17px}
+.res-chips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px 4px;min-width:0;width:470px;max-width:100%}
+.res-chip{display:flex;align-items:center;gap:5px;padding:3px 6px 3px 4px;border-radius:4px;background:rgba(20,28,38,.92);border:1px solid #26323f;min-width:0;overflow:hidden;cursor:pointer}
+.res-chip:hover{border-color:#3f6f9c}
+.res-chip .res-ico{color:var(--rc,#c7d5e0)}
+.res-ico{width:22px;height:22px;border-radius:4px;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:#121a23;border:1px solid #2b3948}
+.res-ico svg{width:15px;height:15px}
 .res-info{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.05}
-.res-name{font-size:8.5px;letter-spacing:.9px;color:#7f93a8;font-weight:700;text-transform:uppercase}
-.res-val{display:flex;align-items:baseline;gap:5px}
-.res-val b{font-size:14px;font-weight:800;font-variant-numeric:tabular-nums;color:#e8f0f7;line-height:1.25}
-.res-delta{font-size:9.5px;font-weight:700;color:#8fbf4a;font-variant-numeric:tabular-nums;white-space:nowrap}
+.res-name{font-size:8px;letter-spacing:.7px;color:#7f93a8;font-weight:700;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.res-val{display:flex;align-items:baseline;gap:4px;white-space:nowrap}
+.res-val b{font-size:13px;font-weight:800;font-variant-numeric:tabular-nums;color:#e8f0f7;line-height:1.25}
+.res-delta{font-size:8.5px;font-weight:700;color:var(--rc,#8fbf4a);font-variant-numeric:tabular-nums;white-space:nowrap}
 .res-delta.zero{color:#5c6d80}
-.res-chip.wood .res-ico{color:#8fbf4a}.res-chip.stone .res-ico{color:#a9b6c4}.res-chip.iron .res-ico{color:#d39a68}.res-chip.crystal .res-ico{color:#4fc3e8}
-.res-chip.wood .res-delta{color:#8fbf4a}.res-chip.stone .res-delta{color:#a9b6c4}.res-chip.iron .res-delta{color:#d39a68}.res-chip.crystal .res-delta{color:#4fc3e8}
+.res-delta.neg{color:#e07070}
 .hud-meta{display:flex;gap:8px;align-items:center;padding-left:2px;font-size:9.5px;color:#7f93a8;font-weight:700;letter-spacing:.4px;white-space:nowrap;text-shadow:0 1px 2px #000}
 .hud-meta b{color:#8fbf4a;font-variant-numeric:tabular-nums}
 #base-lvl-line{color:#66c0f4;font-weight:800;letter-spacing:.8px;font-size:9.5px;font-variant-numeric:tabular-nums}
@@ -61,6 +62,10 @@ svg{display:block}
 #xpfill{height:100%;width:0%;background:linear-gradient(90deg,#2b7fbf,#66c0f4)}
 #wave{font-size:10.5px;color:#9fb2c4;margin-top:3px;min-height:13px;font-weight:700;text-shadow:0 1px 2px #000}
 #boss-info{font-size:10.5px;color:#e07070;font-weight:800;margin-top:1px;min-height:14px;text-shadow:0 1px 3px #000}
+#event-info{font-size:10px;color:#c4a7f5;font-weight:800;margin-top:1px;min-height:13px;text-shadow:0 1px 3px #000;letter-spacing:.2px}
+#event-info.warn{color:#f0a35a}
+#shbar{height:4px;background:#121922;border-radius:2px;margin-top:2px;overflow:hidden;border:1px solid #263a52}
+#shfill{height:100%;width:0%;background:linear-gradient(90deg,#2b7fbf,#7dd3fc)}
 
 .hud-right{display:flex;gap:4px;pointer-events:auto}
 
@@ -92,7 +97,7 @@ svg{display:block}
 .item-cost{font-size:9px;color:#8ea4ba;display:flex;justify-content:center;gap:2px;flex-wrap:wrap;font-weight:700;min-height:14px;align-items:center}
 .cost-chip{display:inline-flex;align-items:center;gap:2px;padding:1px 3px;border-radius:3px;background:rgba(0,0,0,.28);line-height:1.25}
 .cost-chip svg{width:9px;height:9px}
-.cost-chip.c-wood{color:#8fbf4a}.cost-chip.c-stone{color:#a9b6c4}.cost-chip.c-iron{color:#d39a68}.cost-chip.c-crystal{color:#4fc3e8}
+.cost-chip.c-wood{color:#8fbf4a}.cost-chip.c-stone{color:#a9b6c4}.cost-chip.c-iron{color:#d39a68}.cost-chip.c-crystal{color:#4fc3e8}.cost-chip.c-steel{color:#9fb3c6}.cost-chip.c-concrete{color:#c2b6a2}.cost-chip.c-fuel{color:#f97316}.cost-chip.c-cell{color:#c77dff}.cost-chip.c-elec{color:#66c0f4}.cost-chip.c-uran{color:#40e0d0}.cost-chip.c-coins{color:#e5c05a}
 .item-key{position:absolute;top:3px;left:5px;font-size:8px;color:#5f7285;font-weight:800}
 
 #cam{position:absolute;right:10px;z-index:7;display:flex;flex-direction:column;gap:4px}
@@ -203,8 +208,8 @@ svg{display:block}
 .tree-viewport{position:relative;flex:1;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,rgba(26,159,255,.06),transparent 58%),#0c1219;touch-action:none;cursor:grab}
 .tree-viewport:active{cursor:grabbing}
 .tree-zoom{display:flex;gap:4px}
-.tree-stage{position:absolute;left:50%;top:50%;width:1840px;height:1160px;transform-origin:center center;transform:translate(-50%,-50%) scale(1)}
-#tree-lines{position:absolute;left:0;top:0;width:1840px;height:1160px;pointer-events:none;z-index:0}
+.tree-stage{position:absolute;left:50%;top:50%;width:1840px;height:1340px;transform-origin:center center;transform:translate(-50%,-50%) scale(1)}
+#tree-lines{position:absolute;left:0;top:0;width:1840px;height:1340px;pointer-events:none;z-index:0}
 .tnode{position:absolute;width:62px;height:62px;border-radius:50%;border:2px solid var(--b,#66c0f4);background:radial-gradient(circle at 35% 30%,#223143,#111922 72%);color:var(--b,#66c0f4);transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:1;padding:0;box-shadow:0 4px 12px rgba(0,0,0,.5);transition:transform .1s,box-shadow .1s}
 .tnode:hover{transform:translate(-50%,-50%) scale(1.1);z-index:3}
 .tnode .ticon{width:27px;height:27px;display:flex;align-items:center;justify-content:center}
@@ -279,6 +284,55 @@ svg{display:block}
 .t-upg button:hover:not(:disabled){border-color:#3f6f9c;color:#e8f0f7}
 .t-upg button:disabled{opacity:.45;cursor:not-allowed}
 .t-info{font-size:10px;color:#71869b;line-height:1.5}
+.t-routes{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.t-route{appearance:none;display:flex;flex-direction:column;gap:1px;text-align:left;padding:5px 7px;border-radius:4px;border:1px solid #26323f;background:#0f161e;color:#9fb3c6;cursor:pointer;font-family:inherit}
+.t-route b{font-size:9.5px;letter-spacing:.3px;color:#dbe7f2;text-transform:uppercase}
+.t-route small{font-size:8.5px;color:#71869b;line-height:1.25}
+.t-route:hover:not(:disabled){border-color:#3f6f9c}
+.t-route.active{border-color:#e5c05a;background:#231f14;box-shadow:inset 0 0 0 1px rgba(229,192,90,.25)}
+.t-route.active b{color:#f0d27a}
+.t-route.risky.active{border-color:#e07070}
+.t-route.risky b{color:#f2a0a0}
+.t-route:disabled{opacity:.4;cursor:not-allowed}
+.t-route:disabled small{color:#e07070}
+
+/* ============ Economy window ============ */
+#econ{position:absolute;z-index:18;right:12px;top:76px;width:424px;max-height:calc(100% - 96px);display:flex;flex-direction:column;background:linear-gradient(180deg,#1a242f,#111922);border:1px solid #3a4c5f;border-radius:6px;box-shadow:0 14px 40px rgba(0,0,0,.65);overflow:hidden}
+#econ .trade-ico{color:#e5c05a;background:#231f14;border-color:#4a3d1c}
+.econ-tabs{display:flex;gap:2px;padding:6px 8px 0;border-bottom:1px solid #26323f;overflow-x:auto;scrollbar-width:none;background:#141c25;flex-shrink:0}
+.econ-tabs::-webkit-scrollbar{display:none}
+.econ-tab{appearance:none;border:1px solid transparent;border-bottom:none;background:transparent;color:#8398ad;font-size:9.5px;font-weight:800;letter-spacing:.9px;padding:6px 10px 7px;border-radius:4px 4px 0 0;cursor:pointer;text-transform:uppercase;white-space:nowrap;position:relative;top:1px}
+.econ-tab:hover{color:#dbe7f2}
+.econ-tab.active{color:#e8f0f7;background:#1c2632;border-color:#2f3f50;box-shadow:inset 0 2px 0 #e5c05a}
+.ec-sec{font-size:9.5px;font-weight:800;letter-spacing:1.3px;color:#7f93a8;text-transform:uppercase;display:flex;justify-content:space-between;align-items:baseline;margin-top:3px}
+.ec-sec b{color:#e5c05a;letter-spacing:.2px;font-variant-numeric:tabular-nums}
+.ec-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.ec-cell{background:#0f161e;border:1px solid #26323f;border-radius:4px;padding:5px 7px;font-size:10px;color:#93a7ba;display:flex;flex-direction:column;gap:1px;line-height:1.25}
+.ec-cell b{color:#e8f0f7;font-size:11.5px;font-variant-numeric:tabular-nums}
+.ec-cell .up{color:#8fbf4a}.ec-cell .dn{color:#e07070}
+.ec-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 8px;border-radius:4px;background:#0f161e;border:1px solid #26323f;font-size:10.5px;color:#9fb3c6}
+.ec-row b{color:#e8f0f7;font-variant-numeric:tabular-nums}
+.ec-note{font-size:10px;color:#71869b;line-height:1.5}
+.ec-note.good{color:#9fce5a}.ec-note.bad{color:#e07070}.ec-note.warn{color:#e5a00d}
+.ec-btn{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 9px;border-radius:4px;border:1px solid #2f4052;background:linear-gradient(180deg,#1f2a36,#151d26);color:#c7d5e0;font-size:10.5px;font-weight:800;cursor:pointer;text-align:left;font-family:inherit}
+.ec-btn:hover:not(:disabled){border-color:#3f6f9c;color:#e8f0f7}
+.ec-btn:disabled{opacity:.42;cursor:not-allowed}
+.ec-btn b{color:#e5c05a;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ec-btn.gold{border-color:#6a5a22;background:linear-gradient(180deg,#2f2a18,#201c10)}
+.ec-btn.good b{color:#9fce5a}
+.ec-btn.bad b{color:#e07070}
+.ec-row2{display:flex;gap:4px}
+.ec-row2 .ec-btn{flex:1;min-width:0}
+.ec-res{display:flex;flex-direction:column;gap:4px;padding:6px 8px;background:#0f161e;border:1px solid #26323f;border-radius:4px}
+.ec-res-head{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:800;color:#e8f0f7}
+.ec-res-head .res-ico{width:20px;height:20px}.ec-res-head .res-ico svg{width:13px;height:13px}
+.ec-res-head .ec-have{margin-left:auto;font-size:9.5px;color:#7f93a8;font-weight:700}
+.ec-trend.up{color:#8fbf4a}.ec-trend.dn{color:#e07070}
+.ec-price{display:flex;align-items:center;gap:6px;padding:4px 8px;border-radius:4px;background:#0f161e;border:1px solid #26323f;font-size:10.5px;color:#9fb3c6}
+.ec-price .ep-name{flex:1;font-weight:700;color:#dbe7f2}
+.ec-price .ep-val{font-weight:800;color:#e5c05a;font-variant-numeric:tabular-nums;min-width:46px;text-align:right}
+.ec-price .ep-sub{font-size:9px;color:#71869b;min-width:62px;text-align:right;font-variant-numeric:tabular-nums}
+.logo.win{color:#e5c05a}
 
 /* ============ Pause ============ */
 #pause{position:absolute;inset:0;z-index:24;display:flex;align-items:center;justify-content:center;background:rgba(5,8,12,.78);padding:16px}
@@ -294,11 +348,15 @@ svg{display:block}
 @keyframes bpulse{0%{opacity:0;transform:translate(-50%,-50%) scale(.7)}15%{opacity:1;transform:translate(-50%,-50%) scale(1.04)}25%{transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-56%) scale(1)}}
 
 /* ============ Responsive ============ */
+@media (max-width:1340px){
+  .res-name{display:none}
+  .res-chips{width:390px}
+}
 @media (max-width:1240px){
-  .res-chip{min-width:92px;padding:4px 6px 4px 4px;gap:4px}
-  .res-chip .res-name{display:none}
+  .res-chip{padding:3px 5px 3px 4px;gap:4px}
   .res-val{flex-direction:column;align-items:flex-start;gap:0}
-  .res-val b{font-size:13px}
+  .res-val b{font-size:12.5px;line-height:1.15}
+  .res-delta{font-size:8px}
   .center{flex-basis:240px;min-width:140px}
 }
 @media (max-width:960px){
@@ -311,7 +369,8 @@ svg{display:block}
   .menu-foot{display:none}
   .steam-nav{display:none}
   .tree-summary{min-width:0;width:100%}
-  .res-chip .res-name{display:block}
+  .res-chip .res-name{display:none}
+  .res-chips{width:340px}
 }
 @media (max-width:760px){
   #hud{padding:6px 6px 10px;gap:4px;flex-wrap:wrap;align-items:flex-start}
@@ -323,14 +382,15 @@ svg{display:block}
   .rbtn{height:29px;min-width:29px;padding:0 4px}
   .rbtn.wide{padding:0 6px;gap:4px}
   .rbtn.wide b{font-size:11.5px}
-  .res-chips{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-left:0}
-  .res-chip{min-width:0;width:84px;padding:3px 4px;gap:3px}
+  .hud-stack{flex:1;min-width:0}
+  .res-chips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;margin-left:0;width:100%}
+  .res-chip{min-width:0;padding:2px 3px;gap:3px}
   .res-chip .res-name{display:none}
-  .res-ico{width:19px;height:19px}
+  .res-ico{width:18px;height:18px}
   .res-ico svg{width:12px;height:12px}
   .res-val{flex-direction:column;align-items:flex-start;gap:0}
   .res-val b{font-size:11px;line-height:1.15}
-  .res-delta{font-size:8px}
+  .res-delta{display:none}
   .hud-meta{padding-left:0;font-size:8px;gap:5px}
   .hud-meta span:first-child{display:none}
   .hud-meta b{font-size:8px}
@@ -352,6 +412,9 @@ svg{display:block}
   .item-icon svg{width:19px;height:19px}
   .item-name{font-size:7px}
   #trade{right:6px;left:6px;width:auto;top:66px;max-height:calc(100% - 250px)}
+  #econ{right:6px;left:6px;width:auto;top:66px;max-height:calc(100% - 110px)}
+  #event-info{font-size:8.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ec-grid{grid-template-columns:1fr 1fr}
   .tree-foot{gap:8px;padding:8px 10px}
   .tree-detail{min-width:0;flex-basis:100%;order:3}
   .diff-btn{grid-template-columns:1fr;grid-template-areas:"name" "sub" "rec"}
@@ -363,14 +426,12 @@ svg{display:block}
   .menu-btn{padding:9px 10px}
   .menu-btn b{font-size:13px}
   .menu-right{padding:14px;border-radius:5px}
-  .res-chip{width:78px}
   .t-res{grid-template-columns:1fr 1fr}
   .res-val{flex-direction:column}
 }
 @media (max-width:380px){
   .lvl-btns{flex-direction:column}
   .rbtn{height:26px;min-width:26px}
-  .res-chip{width:72px}
 }
 </style>
 </head>
@@ -391,12 +452,7 @@ svg{display:block}
         </div>
       </div>
       <div class="hud-stack">
-        <div class="res-chips">
-          <div class="res-chip wood"><span class="res-ico" id="ic-wood"></span><div class="res-info"><span class="res-name">ДЕРЕВО</span><div class="res-val"><b id="ui-wood">0</b><span class="res-delta" id="ui-rate-wood">+0/с</span></div></div></div>
-          <div class="res-chip stone"><span class="res-ico" id="ic-stone"></span><div class="res-info"><span class="res-name">КАМЕНЬ</span><div class="res-val"><b id="ui-stone">0</b><span class="res-delta" id="ui-rate-stone">+0/с</span></div></div></div>
-          <div class="res-chip iron"><span class="res-ico" id="ic-iron"></span><div class="res-info"><span class="res-name">ЖЕЛЕЗО</span><div class="res-val"><b id="ui-iron">0</b><span class="res-delta" id="ui-rate-iron">+0/с</span></div></div></div>
-          <div class="res-chip crystal"><span class="res-ico" id="ic-crystal"></span><div class="res-info"><span class="res-name">КРИСТАЛЛЫ</span><div class="res-val"><b id="ui-crystal">0</b><span class="res-delta" id="ui-rate-crystal">+0/с</span></div></div></div>
-        </div>
+        <div class="res-chips" id="res-chips"></div>
         <div class="hud-meta"><span>ПАССИВ ЯДРА</span><b id="ui-passive">+0.0/с</b></div>
       </div>
     </div>
@@ -407,14 +463,16 @@ svg{display:block}
       </div>
       <div class="c-bars">
         <div id="hpbar"><div id="hpfill"></div></div>
+        <div id="shbar" class="hide"><div id="shfill"></div></div>
         <div class="c-meta"><span id="hp-text">520 / 520</span><span id="base-lvl-line">БАЗА УР. 1</span></div>
         <div id="xpbar"><div id="xpfill"></div></div>
         <div id="wave"></div>
         <div id="boss-info"></div>
+        <div id="event-info"></div>
       </div>
     </div>
     <div class="hud-right">
-      <div class="rbtn wide" id="coin-box" title="Монеты — их приносят вагонетки с торговых постов"><span id="ic-coin"></span><b id="ui-coins">0</b></div>
+      <button class="rbtn wide" id="coin-box" title="Экономика: рынок, биржа, банк, контракты (E)"><span id="ic-coin"></span><b id="ui-coins">0</b></button>
       <button class="rbtn" id="btn-tree" title="Древо прокачки (T)"></button>
       <button class="rbtn" id="btn-sound" title="Звук"></button>
     </div>
@@ -442,6 +500,17 @@ svg{display:block}
       <button class="rbtn" id="trade-close" title="Закрыть (Esc)"></button>
     </div>
     <div class="trade-body" id="trade-body"></div>
+  </div>
+
+  <div id="econ" class="hide">
+    <div class="trade-head">
+      <div class="trade-ico" id="econ-ico"></div>
+      <div><div class="trade-title">ЭКОНОМИКА</div><div class="trade-sub" id="econ-sub">СВОДКА</div></div>
+      <div class="trade-coins"><span id="econ-coin-ico"></span><b id="econ-coins">0</b></div>
+      <button class="rbtn" id="econ-close" title="Закрыть (Esc)"></button>
+    </div>
+    <div class="econ-tabs" id="econ-tabs"></div>
+    <div class="trade-body" id="econ-body"></div>
   </div>
 
   <div id="start" class="ov">
@@ -475,21 +544,21 @@ svg{display:block}
           </div>
           <div class="diff-desc" id="diff-desc"></div>
           <div class="mp-actions">
-            <div class="mp-note">Ядро медленно добывает дерево и камень само. Жил на карте мало — ставь шахты вплотную к жилам, используй склады и мастерские, отправляй вагонетки с торговых постов за монеты, качай базу до 15 уровня и держи оборону.</div>
+            <div class="mp-note">Ядро медленно добывает дерево и камень само. Жил на карте мало — ставь шахты вплотную к жилам, перерабатывай ресурсы в цехах, отправляй вагонетки с торговых постов по выгодным маршрутам, играй на бирже и в банке, качай базу до 15 уровня и построй Реактор.</div>
           </div>
         </div>
         <div class="menu-panel hide" id="menu-howto">
           <div class="mp-title">КАК ИГРАТЬ</div>
           <div class="menu-rules">
             <div class="rule"><div class="rule-num">1</div><div>Выбери сложность и поставь <b>ядро</b> на карте. Ядро медленно добывает <span class="hl-wood">дерево</span> и <span class="hl-stone">камень</span> само — это страховка, а не основа экономики.</div></div>
-            <div class="rule"><div class="rule-num">2</div><div>Жил на карте мало: <span class="hl-wood">зелёные кристаллы</span> — дерево, <span class="hl-stone">серые глыбы</span> — камень, <span class="hl-iron">коричневая руда</span> — железо, <span class="hl-crystal">бирюзовые кристаллы</span> — кристаллы. Шахту ставят на соседнюю клетку с жилой.</div></div>
-            <div class="rule"><div class="rule-num">3</div><div><b>Роутеры</b> — вышки связи. Круг их радиуса должен накрывать шахты, башни, склады, мастерские и торговые посты, иначе они не работают и не тянут ресурсы к ядру.</div></div>
-            <div class="rule"><div class="rule-num">4</div><div>Экономика решает всё. <b>Склад</b> ускоряет добычу шахт в радиусе, <b>мастерская</b> снижает расход боеприпасов у башен рядом, <b>монетный двор</b> медленно переплавляет железо в монеты. Каждая башня тратит свой ресурс на выстрел: лучники и огнемёт — дерево, пушка, снайпер и миномёт — железо или камень, тесла и криобашня — кристаллы. Без боеприпасов башня молчит.</div></div>
-            <div class="rule"><div class="rule-num">5</div><div><b>Торговый пост</b> (вкладка «Торговля»): выбери ресурс и объём — <b>вагонетка</b> увезёт груз за край карты и вернётся примерно через минуту с <span class="hl-gold">монетами</span>. Чем больше груз, тем дольше рейс; улучшения поста и технологии ветки «Торговля» ускоряют его. За монеты можно заказать доставку нужного ресурса. Клик по посту открывает управление, «авто» повторяет рейсы.</div></div>
-            <div class="rule"><div class="rule-num">6</div><div><b>Ядро</b> и все постройки качаются до <b>15 уровня</b>. Уровень ядра ограничивает уровень остальных зданий, а внешний вид построек меняется каждые 3 уровня. В древе прокачки — 68 технологий в 6 ветках.</div></div>
-            <div class="rule"><div class="rule-num">7</div><div>Каждую 5-ю ночь приходят <b>боссы</b> (с 15-й ночи — группами). Ночь с боссом не кончится, пока они живы. Утром обычные зомби медленно сгорают. Новые враги: плевуны бьют по постройкам издалека, прыгуны перепрыгивают стены, деляги распадаются на мелких зомби.</div></div>
+            <div class="rule"><div class="rule-num">2</div><div>Жил на карте мало: <span class="hl-wood">зелёные кристаллы</span> — дерево, <span class="hl-stone">серые глыбы</span> — камень, <span class="hl-iron">коричневая руда</span> — железо, <span class="hl-crystal">бирюзовые кристаллы</span> — кристаллы и уран. Шахту ставят на соседнюю клетку с жилой.</div></div>
+            <div class="rule"><div class="rule-num">3</div><div><b>Роутеры</b> — вышки связи. Круг их радиуса должен накрывать шахты, цеха, башни, склады, мастерские и торговые посты, иначе они не работают и не тянут ресурсы к ядру.</div></div>
+            <div class="rule"><div class="rule-num">4</div><div>Экономика решает всё. <b>Склад</b> ускоряет добычу рядом, <b>мастерская</b> экономит боеприпасы, <b>монетный двор</b> переплавляет железо в монеты. Во вкладке «ЦЕХА» строят сталеплавильню, бетономешалку, топливный завод, сборку ячеек и электроцех: они перерабатывают сырьё в сталь, бетон, топливо, ячейки и электронику для продвинутых зданий и башен.</div></div>
+            <div class="rule"><div class="rule-num">5</div><div><b>Торговый пост</b> (вкладка «ТОРГОВЛЯ»): выбери ресурс, объём и маршрут — <b>вагонетка</b> увезёт груз за край карты и вернётся с <span class="hl-gold">монетами</span>. Чем больше груз, тем дольше рейс. Дальние и рискованные маршруты платят больше; страховка возвращает 80% при ограблении. Цены меняются каждый день, а биржа, банк, аукцион и контракты открываются кнопкой с монетами или клавишей E.</div></div>
+            <div class="rule"><div class="rule-num">6</div><div><b>Ядро</b> и все постройки качаются до <b>15 уровня</b>. Уровень ядра ограничивает уровень остальных зданий. В древе прокачки — больше 90 технологий в 6 ветках. Построй <b>Реактор</b> у ядра 15 уровня, чтобы победить.</div></div>
+            <div class="rule"><div class="rule-num">7</div><div>Каждую 5-ю ночь приходят <b>боссы</b>: Мясник, Матка, Полководец, Голиаф и Король — со своими повадками. Ночь с боссом не кончится, пока он жив. Ночи бывают с событиями (кровавая луна, туман, гроза, тишина, пыльная буря), а днём случаются кризисы. Новые враги: летуны перелетают стены, копатели быстро ломают стены, щитоносцы гасят 25% урона рядом, некроманты призывают подкрепление, элита опасна и богата на добычу.</div></div>
           </div>
-          <div class="menu-controls"><b>ПК:</b> ЛКМ — поставить/улучшить/открыть пост · ПКМ или Shift+ЛКМ — двигать карту · колесо — зум · 1–9 — выбор постройки · T — древо · Пробел — пауза · Esc — отмена<br><b>Телефон:</b> тап — поставить/открыть · перетаскивание — карта · два пальца — зум</div>
+          <div class="menu-controls"><b>ПК:</b> ЛКМ — поставить/улучшить/открыть пост · ПКМ или Shift+ЛКМ — двигать карту · колесо — зум · 1–9 — выбор постройки · T — древо · E — экономика · Пробел — пауза · Esc — отмена<br><b>Телефон:</b> тап — поставить/открыть · перетаскивание — карта · два пальца — зум</div>
           <button class="menu-back" data-menu-back="1">Назад</button>
         </div>
         <div class="menu-panel hide" id="menu-records">
@@ -503,7 +572,7 @@ svg{display:block}
 
   <div id="lose" class="ov hide">
     <div class="card">
-      <div class="logo red">БАЗА ПАЛА</div>
+      <div class="logo red" id="lose-title">БАЗА ПАЛА</div>
       <div class="stats">
         <div>Пережито ночей: <b id="lose-days">0</b></div>
         <div>Зомби уничтожено: <b id="lose-kills">0</b></div>
@@ -531,7 +600,7 @@ svg{display:block}
       </div>
       <div class="tree-viewport" id="tree-viewport">
         <div class="tree-stage" id="tree-stage">
-          <svg id="tree-lines" viewBox="0 0 1840 1160" width="1840" height="1160"></svg>
+          <svg id="tree-lines" viewBox="0 0 1840 1340" width="1840" height="1340"></svg>
           <div class="tree-root" id="tree-root"></div>
         </div>
       </div>
@@ -622,12 +691,33 @@ const SVG={
   skull:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a8 8 0 0 0-8 8c0 2.6 1.2 4.5 3 5.6V20h3.2v-2.2h1.6V20H15v-3.4c1.8-1.1 3-3 3-5.6a8 8 0 0 0-8-8z"/><circle cx="9" cy="11.5" r="1.5" fill="currentColor" stroke="none"/><circle cx="15" cy="11.5" r="1.5" fill="currentColor" stroke="none"/><path d="M12 14.2v2"/></svg>',
   shield:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 3l7.5 3v5.5c0 4.4-3 8.2-7.5 9.5-4.5-1.3-7.5-5.1-7.5-9.5V6z"/><path d="M12 7.5v9M8.5 11h7"/></svg>',
   boxes:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3.5" y="12.5" width="8" height="7.5" rx="1"/><rect x="12.5" y="12.5" width="8" height="7.5" rx="1"/><rect x="8" y="4.5" width="8" height="7.5" rx="1"/></svg>',
+  steel:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M5 4.5h14v3.2h-4.8v8.6H19v3.2H5v-3.2h4.8V7.7H5z" fill="currentColor" fill-opacity=".18"/><path d="M9.8 7.7h4.4" stroke-opacity=".6"/></svg>',
+  concrete:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="14" rx="1.5" fill="currentColor" fill-opacity=".14"/><path d="M3.5 9.7h17M3.5 14.3h17M9.2 5v4.7M14.8 9.7v4.6M9.2 14.3V19"/></svg>',
+  fuel:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M6.5 8.5h9.5l2.5 3.5v7.5h-12z" fill="currentColor" fill-opacity=".18"/><path d="M6.5 8.5l1.2-3h5.2l1.4 3M14.5 8.5V6h2.2v4.2"/><path d="M10.2 11.4l-1.4 2.6h2.4l-1.4 2.8 3-3.4h-2.3z" fill="currentColor" stroke="none"/></svg>',
+  cell:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><rect x="7" y="6.5" width="10" height="13" rx="1.6" fill="currentColor" fill-opacity=".14"/><path d="M10 6.5V4.2h4v2.3"/><path d="M12.5 9l-2.3 3.8h2.7l-1 3.6 2.9-4.2h-2.7z" fill="currentColor" stroke="none"/></svg>',
+  elec:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><rect x="7" y="7" width="10" height="10" rx="1.6" fill="currentColor" fill-opacity=".14"/><rect x="10" y="10" width="4" height="4" rx=".6"/><path d="M9.5 7V4.2M12 7V4.2M14.5 7V4.2M9.5 19.8V17M12 19.8V17M14.5 19.8V17M7 9.5H4.2M7 12H4.2M7 14.5H4.2M19.8 9.5H17M19.8 12H17M19.8 14.5H17"/></svg>',
+  uran:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/><g fill="currentColor" fill-opacity=".3"><path d="M10.3 9.1L8.1 5.3a7.8 7.8 0 0 1 7.8 0l-2.2 3.8a3.3 3.3 0 0 0-3.4 0z"/><path d="M10.3 9.1L8.1 5.3a7.8 7.8 0 0 1 7.8 0l-2.2 3.8a3.3 3.3 0 0 0-3.4 0z" transform="rotate(120 12 12)"/><path d="M10.3 9.1L8.1 5.3a7.8 7.8 0 0 1 7.8 0l-2.2 3.8a3.3 3.3 0 0 0-3.4 0z" transform="rotate(240 12 12)"/></g></svg>',
+  firewall:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2.8c.7 1.5 2.3 2.4 2.3 4.4a2.3 2.3 0 0 1-4.6 0c0-.8.4-1.5.9-2.1.1.7.4 1.1.8 1.3.1-1.3.3-2.4.6-3.6z" fill="currentColor" fill-opacity=".32"/><path d="M4 20.5V13h16v7.5z" fill="currentColor" fill-opacity=".12"/><path d="M4 13h16M4 16.7h16M9.3 13v3.7M14.7 13v3.7M12 16.7v3.8"/></svg>',
+  watchtower:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M9.3 21l1.5-9h2.4l1.5 9M7.5 21h9"/><path d="M8.4 12L6.8 6.5h10.4L15.6 12z" fill="currentColor" fill-opacity=".16"/><path d="M6.8 6.5L5.8 4h12.4l-1 2.5M10 12v2.2M14 12v2.2"/><circle cx="12" cy="9" r="1" fill="currentColor" stroke="none"/></svg>',
+  radar:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M4.2 13.2a7.5 7.5 0 0 1 7.5-7.5l3.7 3.7a7.5 7.5 0 0 1-9.4 9.4z" fill="currentColor" fill-opacity=".16"/><path d="M12.4 12.4l5.4 5.4M14.2 20.2h5.6v-5.6"/><path d="M16.2 5.2a5 5 0 0 0-5.2 1.4"/></svg>',
+  minefield:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><circle cx="12" cy="14.2" r="5" fill="currentColor" fill-opacity=".18"/><path d="M12 9.2V4.6M9.2 9.8L5.8 6.4M14.8 9.8l3.4-3.4M12 4.6l-1.5-1.5M12 4.6l1.5-1.5"/><circle cx="10.2" cy="12.8" r="1" fill="currentColor" stroke="none"/><path d="M3.5 21.2h17" stroke-opacity=".5"/></svg>',
+  shieldgen:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3l7.5 3v5.5c0 4.4-3 8.2-7.5 9.5-4.5-1.3-7.5-5.1-7.5-9.5V6z" fill="currentColor" fill-opacity=".14"/><path d="M12.7 7.8l-3 4.4h2.8l-.8 3.8 3.5-4.8h-3z" fill="currentColor" stroke="none"/></svg>',
+  bank:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M3.5 9.5L12 4l8.5 5.5z" fill="currentColor" fill-opacity=".16"/><path d="M5 9.5v8M9.5 9.5v8M14.5 9.5v8M19 9.5v8M3 17.5h18M3 20.5h18"/></svg>',
+  exchange:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 19.5h16M4 19.5V4.5" fill="none"/><path d="M6.5 15.5l3.5-4 3 2.5 5.2-6.2" fill="none"/><path d="M15.7 7.8h2.7v2.7" fill="none"/><path d="M7 18.5v-2M11 18.5v-3.5M15 18.5v-2.5M18.5 18.5v-5.5" stroke-opacity=".45"/></svg>',
+  taxoffice:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M6 3.5h8l4 4V20.5H6z" fill="currentColor" fill-opacity=".12"/><path d="M14 3.5v4h4"/><circle cx="10" cy="12.4" r="1.4"/><circle cx="14" cy="16.4" r="1.4"/><path d="M9.2 17.6l5.6-6.4"/></svg>',
+  insurance:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M3.5 12.5a8.5 8.5 0 0 1 17 0z" fill="currentColor" fill-opacity=".16"/><path d="M12 12.5v5.8a2 2 0 0 1-4 0M12 4V2.4"/><path d="M12 6.2v-2"/></svg>',
+  comcenter:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><rect x="5" y="4" width="9" height="16.5" rx="1" fill="currentColor" fill-opacity=".12"/><path d="M14 9.5h5V20.5M3 20.5h18"/><path d="M7.5 7.5h1.5M10.5 7.5h1.5M7.5 10.5h1.5M10.5 10.5h1.5M7.5 13.5h1.5M10.5 13.5h1.5M16.5 12.5v2M16.5 16.5v1"/></svg>',
+  stockterm:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><rect x="3.5" y="4.5" width="17" height="11.5" rx="1.5" fill="currentColor" fill-opacity=".12"/><path d="M9 20.5h6M12 16v4.5"/><path d="M6.5 12.5l3-3.2 2.4 2 4.6-4.6M14.2 6.7h2.6v2.6"/></svg>',
+  depot_trade:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M4.5 16.5V9.5h8l3.5 3.5v3.5z" fill="currentColor" fill-opacity=".16"/><path d="M3.5 16.5h17M7 9.5V6.5h3.8v3M9 6.5V4.5h2v2"/><circle cx="8.5" cy="17.8" r="1.6"/><circle cx="15.5" cy="17.8" r="1.6"/><path d="M4.5 21h15"/></svg>',
+  market_sq:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M12 4.2v16M7.5 20.5h9M4.8 7.5h14.4"/><path d="M4.8 7.5L2.3 13a2.6 2.6 0 0 0 5 0zM19.2 7.5l-2.5 5.5a2.6 2.6 0 0 0 5 0z" fill="currentColor" fill-opacity=".16"/><circle cx="12" cy="4" r="1.3"/></svg>',
+  export_term:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M4 15.2h16l-2.6 4.6H6.6z" fill="currentColor" fill-opacity=".16"/><path d="M7.2 15.2V9h6.6v6.2M13.8 11h3v4.2M10.5 9V5.6l3.4 3.4"/><path d="M3 22c1.5 0 1.5.6 3 .6s1.5-.6 3-.6 1.5.6 3 .6 1.5-.6 3-.6 1.5.6 3 .6 1.5-.6 3-.6" stroke-opacity=".55"/></svg>',
+  auction:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M5 20.5l7.6-7.6" stroke-width="2"/><path d="M10.6 7.2l4.8-3 4.4 4.4-3 4.8z" fill="currentColor" fill-opacity=".2"/><path d="M4 20.5h8"/><path d="M15.4 4.2l4.4 4.4" stroke-opacity=".6"/></svg>',
+  blackmarket:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M3.5 12c2.6-4.2 5.5-6.3 8.5-6.3s5.9 2.1 8.5 6.3c-2.6 4.2-5.5 6.3-8.5 6.3S6.1 16.2 3.5 12z" fill="currentColor" fill-opacity=".14"/><circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/></svg>',
+  port:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><circle cx="12" cy="4.6" r="2"/><path d="M12 6.6v13.2M8.2 10h7.6M5 13.4c.5 4 3.3 6.6 7 6.6s6.5-2.6 7-6.6M3.5 14.4l1.5-1 1.5 1M17.5 14.4l1.5-1 1.5 1"/></svg>',
+  reactor:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M12 2.5l8.2 4.8v9.4L12 21.5l-8.2-4.8V7.3z" fill="currentColor" fill-opacity=".12"/><circle cx="12" cy="12" r="1.9" fill="currentColor" stroke="none"/><g fill="currentColor" fill-opacity=".38"><path d="M10.4 9.4L8.6 6.3a6.6 6.6 0 0 1 6.8 0l-1.8 3.1a3 3 0 0 0-3.2 0z"/><path d="M10.4 9.4L8.6 6.3a6.6 6.6 0 0 1 6.8 0l-1.8 3.1a3 3 0 0 0-3.2 0z" transform="rotate(120 12 12)"/><path d="M10.4 9.4L8.6 6.3a6.6 6.6 0 0 1 6.8 0l-1.8 3.1a3 3 0 0 0-3.2 0z" transform="rotate(240 12 12)"/></g></svg>',
+  contract:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M6 3.5h9l3.5 3.5v13.5H6z" fill="currentColor" fill-opacity=".12"/><path d="M15 3.5V7h3.5M9 12l2 2 4-4M9 17h6"/></svg>',
 };
 
-document.getElementById("ic-iron").innerHTML=SVG.iron;
-document.getElementById("ic-wood").innerHTML=SVG.wood;
-document.getElementById("ic-stone").innerHTML=SVG.stone;
-document.getElementById("ic-crystal").innerHTML=SVG.crystal;
 document.getElementById("ic-play").innerHTML=SVG.play;
 document.getElementById("ic-restart").innerHTML=SVG.restart;
 document.getElementById("btn-pause").innerHTML=SVG.pause;
@@ -647,6 +737,9 @@ document.getElementById("ic-records").innerHTML=SVG.records;
 document.getElementById("trade-ico").innerHTML=SVG.cart;
 document.getElementById("trade-coin-ico").innerHTML=SVG.coin;
 document.getElementById("trade-close").innerHTML=SVG.close;
+document.getElementById("econ-ico").innerHTML=SVG.exchange;
+document.getElementById("econ-coin-ico").innerHTML=SVG.coin;
+document.getElementById("econ-close").innerHTML=SVG.close;
 document.querySelectorAll(".menu-back").forEach(b=>{b.innerHTML=SVG.back+"<span>Назад</span>"});
 
 const TILE=32;
@@ -670,6 +763,11 @@ const TYPE_COLOR={
   router:'#e5c05a', wall:'#8b9cb0', archer:'#e5c05a', cannon:'#f08a3c', tesla:'#c77dff',
   healer:'#3fbf7f', trade_post:'#e5c05a', mortar:'#d9a06a', frost:'#7dd3fc', sniper:'#e8eefc', flame:'#f97316',
   depot:'#b08ce8', workshop:'#6fbf5f', mint:'#e5c05a',
+  uranmine:'#40e0d0', steel:'#9fb3c6', concrete:'#c2b6a2', fuel:'#f97316', cell:'#c77dff', elec:'#66c0f4',
+  firewall:'#fb923c', watchtower:'#a3b8cc', radar:'#7dd3fc', minefield:'#f87171', shieldgen:'#60a5fa',
+  bank:'#e5c05a', exchange:'#4ade80', taxoffice:'#d6b26a', insurance:'#7dd3fc', comcenter:'#f0a35a',
+  stockterm:'#a3e635', depot_trade:'#e5c05a', market_sq:'#f2c14e', export_term:'#5aa9e6', auction:'#e5c05a',
+  blackmarket:'#b08ce8', port:'#38bdf8', reactor:'#4ade80',
 };
 
 const NODE_PAL={
@@ -678,7 +776,8 @@ const NODE_PAL={
   iron:{mid:"#5a3d2a",hi:"#b0764a",top:"#f3c98b"},
   crystal:{mid:"#0f6f80",hi:"#2dd4e8",top:"#b9fbff"},
 };
-const NODE_PACKET_COLOR={wood:"#7ed957",stone:"#b8c4d4",iron:"#d9a06a",crystal:"#4fd1e0"};
+const NODE_PACKET_COLOR={wood:"#7ed957",stone:"#b8c4d4",iron:"#d9a06a",crystal:"#4fd1e0",steel:"#9fb3c6",concrete:"#c2b6a2",fuel:"#f97316",cell:"#c77dff",elec:"#66c0f4",uran:"#40e0d0"};
+const URAN_PAL={mid:"#0e6a66",hi:"#2fd4c4",top:"#c8fff8"};
 
 const BUILDINGS={
   core:      {name:"Ядро", icon:"core", hp:520, cost:{}, supply:null, rate:0, desc:"Главное здание. Улучшение ядра открывает следующий уровень всех построек и повышает его прочность.", upgradeCost:{wood:70,stone:50,iron:30,crystal:15}},
@@ -700,32 +799,94 @@ const BUILDINGS={
   workshop:  {name:"Мастерская", icon:"workshop", hp:130, cost:{wood:30,stone:20,iron:10}, supply:null, rate:0, auraRange:3, ammoSave:0.04, tech:"workshop", desc:"Ремонтная мастерская. Башни в радиусе 3 клеток тратят меньше боеприпасов."},
   trade_post:{name:"Торговый пост", icon:"cart", hp:160, cost:{wood:40,stone:30,iron:10}, supply:null, rate:0, trade:true, desc:"Отправляет вагонетку за край карты. Чем больше груз, тем дольше рейс. Клик по посту — управление."},
   mint:      {name:"Монетный двор", icon:"mint", hp:110, cost:{wood:20,stone:20,iron:12}, supply:null, rate:0, coinRate:0.025, inputIron:0.02, tech:"mint", desc:"Медленно переплавляет железо в монеты. Не заменяет торговлю, но сглаживает простои между рейсами."},
+
+  uranmine:  {name:"Урановая шахта", icon:"uran", hp:130, cost:{wood:40,stone:40,iron:30,steel:20}, supply:"uran", rate:0.05, nodeType:"crystal", tech:"uran", desc:"Добывает уран у кристальной жилы. Уран нужен для электроцеха и Реактора."},
+  steel:     {name:"Сталеплавильня", icon:"steel", hp:130, cost:{stone:25,iron:15}, conv:{in:{iron:0.4,stone:0.2},out:"steel",rate:0.2}, tech:"steel", desc:"Переплавляет железо и камень в сталь. Сталь нужна для продвинутых башен, цехов и экономических зданий."},
+  concrete:  {name:"Бетономешалка", icon:"concrete", hp:125, cost:{wood:20,stone:30}, conv:{in:{wood:0.4,stone:0.4},out:"concrete",rate:0.25}, tech:"concrete", desc:"Смешивает дерево и камень в бетон. Бетон нужен для торговых и экономических зданий."},
+  fuel:      {name:"Топливный завод", icon:"fuel", hp:130, cost:{wood:20,iron:15}, conv:{in:{wood:0.5,iron:0.15},out:"fuel",rate:0.15}, tech:"fuel", desc:"Гонит топливо из дерева и железа. Топливо расходуют огненная стена, минное поле и огнемёт."},
+  cell:      {name:"Сборка ячеек", icon:"cell", hp:140, cost:{steel:20,crystal:10}, conv:{in:{crystal:0.15,steel:0.3},out:"cell",rate:0.08}, tech:"cell", desc:"Собирает энергоячейки из кристаллов и стали. Нужны для щитового генератора, фондового терминала и электроцеха."},
+  elec:      {name:"Электроцех", icon:"elec", hp:150, cost:{steel:30,crystal:15}, conv:{in:{steel:0.3,crystal:0.15},out:"elec",rate:0.05}, tech:"elec", desc:"Производит электронику из стали и кристаллов. Нужна для продвинутых торговых и экономических зданий и Реактора."},
+  firewall:  {name:"Огненная стена", icon:"firewall", hp:150, cost:{stone:14,fuel:6}, dmg:5, range:1.6, rof:0.3, burn:12, ammo:{res:"fuel",use:0.08}, tech:"firewall", desc:"Круговой ожог: поджигает всех зомби в радиусе 1.6 клетки. Тратит топливо."},
+  watchtower:{name:"Дозорная вышка", icon:"watchtower", hp:110, cost:{wood:18,stone:12}, auraRange:2, rangeBoost:0.10, tech:"watchtower", desc:"Аура: турели в радиусе 2 клеток получают +10% дальности за уровень вышки."},
+  radar:     {name:"Радар", icon:"radar", hp:130, cost:{iron:15,steel:12}, auraRange:4, rangeBoost:0.15, tech:"radar", desc:"Аура: турели в радиусе 4 клеток получают +15% дальности за уровень радара."},
+  minefield: {name:"Минное поле", icon:"minefield", hp:90, cost:{iron:20,fuel:15}, dmg:80, range:1.5, rof:8, splash:1.5, ammo:{res:"fuel",use:0.3}, tech:"minefield", desc:"Раз в 8 секунд взрывает скопление зомби по площади. Тратит топливо."},
+  shieldgen: {name:"Щитовой генератор", icon:"shieldgen", hp:160, cost:{steel:30,concrete:20,cell:10}, shield:400, tech:"shieldgen", desc:"Создаёт щит ядра на 400 HP за уровень. Щит восстанавливается вне боя и принимает урон первым."},
+  bank:      {name:"Банк", icon:"bank", hp:200, cost:{stone:50,iron:30,steel:20}, tech:"bank", desc:"Начисляет 0.5% от монет каждый день (до 5000 монет). Открывает вклады, кредиты и облигации."},
+  exchange:  {name:"Биржа", icon:"exchange", hp:250, cost:{steel:40,concrete:30,elec:10}, tech:"exchange", desc:"Снижает комиссию торговых рейсов до 8% и открывает моментальную покупку и продажу ресурсов по рынку."},
+  taxoffice: {name:"Налоговая", icon:"taxoffice", hp:180, cost:{stone:40,steel:20}, tech:"taxoffice", desc:"Налог −30% и +5% к цене продажи на всех торговых маршрутах."},
+  insurance: {name:"Страховая", icon:"insurance", hp:170, cost:{steel:30,concrete:15,elec:5}, tech:"insurance", desc:"Страхует рискованные рейсы: взнос 5% от груза, при ограблении возврат 80% стоимости."},
+  comcenter: {name:"Торговый центр", icon:"comcenter", hp:200, cost:{concrete:40,steel:30,elec:10}, tech:"comcenter", desc:"+10% к цене продажи и +1.5 монеты в секунду пассивно."},
+  stockterm: {name:"Фондовый терминал", icon:"stockterm", hp:180, cost:{steel:50,elec:20,cell:5}, tech:"stockterm", desc:"Открывает вклад в фонд: 8% в день на вложенные монеты. Риск краха 5% в день — потеря 40% вклада."},
+  depot_trade:{name:"Вагонное депо", icon:"depot_trade", hp:220, cost:{wood:40,steel:20,concrete:30}, tech:"depot_trade", desc:"Каждый торговый пост получает второй слот вагонетки, скорость рейсов +30% и маршрут «Экспресс-депо»."},
+  market_sq: {name:"Рыночная площадь", icon:"market_sq", hp:160, cost:{wood:30,stone:30,iron:10}, tech:"market_sq", desc:"Автоматически продаёт излишки ресурсов сверх запаса по 70% цены — без вагонеток."},
+  export_term:{name:"Экспортный терминал", icon:"export_term", hp:320, cost:{steel:50,concrete:40,elec:15}, tech:"export_term", desc:"Открывает маршрут «Экспорт»: партии от 100 единиц, ×1.45 к цене, риск 5%."},
+  auction:   {name:"Аукционный дом", icon:"auction", hp:220, cost:{steel:40,concrete:20,elec:10}, tech:"auction", desc:"Каждый день выставляет лот ресурсов со скидкой 30–45% от рыночной цены. Покупка — в окне экономики."},
+  blackmarket:{name:"Чёрный рынок", icon:"blackmarket", hp:190, cost:{steel:30,concrete:20,fuel:20}, tech:"blackmarket", desc:"Открывает маршрут «Чёрный рынок»: ×2.5 к цене, риск ограбления 30%, штраф 10%."},
+  port:      {name:"Порт", icon:"port", hp:420, cost:{concrete:60,steel:60,elec:20}, tech:"port", desc:"Открывает маршрут «Порт»: ×2 к цене, рейс в 1.6 раза дольше, но без риска."},
+  reactor:   {name:"Реактор", icon:"reactor", hp:600, cost:{steel:200,concrete:100,elec:50,uran:5}, tech:"reactor", needBase:15, nearCore:true, desc:"Финальная цель: построй Реактор на клетке рядом с ядром 15 уровня и запусти его, чтобы победить."},
 };
 const TABS=[
-  {id:"eco", name:"ЭКОНОМИКА", items:["wood","stone","iron","crystal","depot","workshop","router"]},
-  {id:"def", name:"ОБОРОНА", items:["wall","archer","cannon","tesla","mortar","frost","sniper","flame","healer"]},
-  {id:"trade", name:"ТОРГОВЛЯ", items:["trade_post","mint"]},
+  {id:"eco", name:"ДОБЫЧА", items:["wood","stone","iron","crystal","uranmine","depot","workshop","router"]},
+  {id:"proc", name:"ЦЕХА", items:["steel","concrete","fuel","cell","elec"]},
+  {id:"def", name:"ОБОРОНА", items:["wall","archer","cannon","tesla","mortar","frost","sniper","flame","firewall","watchtower","radar","minefield","shieldgen","healer"]},
+  {id:"trade", name:"ТОРГОВЛЯ", items:["trade_post","mint","depot_trade","market_sq","export_term","auction","blackmarket","port"]},
+  {id:"econ", name:"ЭКОНОМИКА", items:["bank","exchange","taxoffice","insurance","comcenter","stockterm","reactor"]},
 ];
 const ORDER=TABS.reduce((a,t)=>a.concat(t.items),[]);
-const RES_LABEL={wood:"дерева", stone:"камня", iron:"железа", crystal:"кристаллов", coins:"монет"};
-const RES_INSTR={wood:"деревом", stone:"камнем", iron:"железом", crystal:"кристаллами", coins:"монетами"};
+const RES_LIST=["wood","stone","iron","crystal","steel","concrete","fuel","cell","elec","uran"];
+const RES_LABEL={wood:"дерева", stone:"камня", iron:"железа", crystal:"кристаллов", steel:"стали", concrete:"бетона", fuel:"топлива", cell:"ячеек", elec:"электроники", uran:"урана", coins:"монет"};
+const RES_INSTR={wood:"деревом", stone:"камнем", iron:"железом", crystal:"кристаллами", steel:"сталью", concrete:"бетоном", fuel:"топливом", cell:"ячейками", elec:"электроникой", uran:"ураном", coins:"монетами"};
+const RES_COLOR={wood:"#8fbf4a", stone:"#a9b6c4", iron:"#d39a68", crystal:"#4fc3e8", steel:"#9fb3c6", concrete:"#c2b6a2", fuel:"#f97316", cell:"#c77dff", elec:"#66c0f4", uran:"#40e0d0"};
+const RES_CSS={wood:"#8fbf4a", stone:"#a9b6c4", iron:"#d39a68", crystal:"#4fc3e8", steel:"#9fb3c6", concrete:"#c2b6a2", fuel:"#f97316", cell:"#c77dff", elec:"#66c0f4", uran:"#40e0d0"};
+const RES_DESC={wood:"Добывается лесопилкой у зелёных жил. Нужно почти на всё.", stone:"Добывается каменоломней у серых жил. Стены, пушки, бетон.", iron:"Добывается железной шахтой у рудных жил. Башни, сталь, монеты.", crystal:"Добывается кристальной шахтой у бирюзовых жил. Тесла, криобашня, ячейки, электроника.", steel:"Плавится из железа и камня в сталеплавильне.", concrete:"Смешивается из дерева и камня в бетономешалке.", fuel:"Гонится из дерева и железа на топливном заводе. Нужен огненной стене, минному полю, огнемёту и чёрному рынку.", cell:"Собирается из кристаллов и стали. Нужны щиту ядра, фондовому терминалу и порту.", elec:"Производится электроцехом из стали и кристаллов. Нужна продвинутой экономике и Реактору.", uran:"Добывается урановой шахтой у кристальной жилы. Нужен для Реактора."};
 
 const BRANCH_COLOR={eco:"#b08ce8",log:"#4db8e8",def:"#6fbf5f",dmg:"#e8853a",hp:"#e06c75",trade:"#e0a030"};
 const BRANCH_LABELS=[
   {text:"ЭКОНОМИКА", x:430, y:52, color:"#b08ce8"},
+  {text:"ЦЕХА", x:890, y:50, color:"#b08ce8"},
   {text:"СВЯЗЬ", x:1320, y:52, color:"#4db8e8"},
   {text:"ОБОРОНА", x:1290, y:420, color:"#6fbf5f"},
   {text:"УРОН", x:1370, y:830, color:"#e8853a"},
   {text:"ЯДРО И СТЕНЫ", x:920, y:694, color:"#e06c75"},
-  {text:"ТОРГОВЛЯ", x:420, y:650, color:"#e0a030"},
+  {text:"ТОРГОВЛЯ", x:430, y:640, color:"#e0a030"},
+  {text:"ТОРГОВЛЯ И ФИНАНСЫ", x:520, y:1326, color:"#e0a030"},
 ];
 const PASSIVE_RATE={wood:0.15, stone:0.08};
-const TRADE_SELL={wood:2, stone:3, iron:6, crystal:14};
-const TRADE_BUY={wood:3, stone:4, iron:10, crystal:20};
-const TRADE_ORDER=["wood","stone","iron","crystal"];
+/* Базовые цены рынка (за 1 ед.). Динамические цены меняются каждый день. */
+const BASE_PRICE={wood:2, stone:3, iron:6, crystal:14, steel:16, concrete:8, fuel:22, cell:36, elec:64, uran:100};
+const TRADE_ORDER=RES_LIST;
 const TRADE_QTYS=[10,25,50,100];
-const RES_NAME={wood:"Дерево", stone:"Камень", iron:"Железо", crystal:"Кристаллы"};
-const SHORT_NAME={wood:"Лесопилка", stone:"Каменоломня", iron:"Железо", crystal:"Кристалл", router:"Роутер", wall:"Стена", archer:"Лучники", cannon:"Пушка", tesla:"Тесла", healer:"Хиллер", trade_post:"Торг. пост", mortar:"Миномёт", frost:"Криобашня", sniper:"Снайпер", flame:"Огнемёт", depot:"Склад", workshop:"Мастерская", mint:"Монетный двор"};
+const RES_NAME={wood:"Дерево", stone:"Камень", iron:"Железо", crystal:"Кристаллы", steel:"Сталь", concrete:"Бетон", fuel:"Топливо", cell:"Ячейки", elec:"Электроника", uran:"Уран"};
+const SHORT_NAME={wood:"Лесопилка", stone:"Каменоломня", iron:"Железо", crystal:"Кристалл", router:"Роутер", wall:"Стена", archer:"Лучники", cannon:"Пушка", tesla:"Тесла", healer:"Хиллер", trade_post:"Торг. пост", mortar:"Миномёт", frost:"Криобашня", sniper:"Снайпер", flame:"Огнемёт", depot:"Склад", workshop:"Мастерская", mint:"Монетный двор",
+  uranmine:"Уран. шахта", steel:"Сталеплавильня", concrete:"Бетономешалка", fuel:"Топл. завод", cell:"Сборка ячеек", elec:"Электроцех",
+  firewall:"Огн. стена", watchtower:"Дозор", radar:"Радар", minefield:"Мины", shieldgen:"Щит ядра",
+  bank:"Банк", exchange:"Биржа", taxoffice:"Налоговая", insurance:"Страховая", comcenter:"Торг. центр", stockterm:"Фонд. терм.",
+  depot_trade:"Вагон. депо", market_sq:"Рын. площадь", export_term:"Экспорт", auction:"Аукцион", blackmarket:"Чёрный рынок", port:"Порт", reactor:"Реактор"};
+
+/* Маршруты торговых вагонеток */
+const TRADE_ROUTES=[
+  {id:"near",  name:"Ближний рынок",  mult:1.00, risk:0,    timeMul:1.00, minQty:1,   fine:0,    desc:"Всегда доступен · без риска"},
+  {id:"far",   name:"Дальний рынок",  mult:1.60, risk:0.25, timeMul:1.30, minQty:1,   fine:0,    desc:"×1.6 к цене · риск 25% · рейс +30%"},
+  {id:"depot", name:"Экспресс-депо",  mult:1.30, risk:0.08, timeMul:0.65, minQty:1,   fine:0,    need:"depot_trade", desc:"×1.3 к цене · риск 8% · рейс −35%"},
+  {id:"export",name:"Экспорт",        mult:1.45, risk:0.05, timeMul:1.35, minQty:100, fine:0,    need:"export_term", desc:"×1.45 к цене · риск 5% · партия от 100"},
+  {id:"black", name:"Чёрный рынок",   mult:2.50, risk:0.30, timeMul:0.90, minQty:10,  fine:0.10, need:"blackmarket", desc:"×2.5 к цене · штраф 10% · риск 30%"},
+  {id:"port",  name:"Порт",           mult:2.00, risk:0,    timeMul:1.60, minQty:1,   fine:0,    need:"port", desc:"×2 к цене · без риска · рейс +60%"},
+];
+
+/* Ночные события и дневные кризисы */
+const NIGHT_EVENTS=[
+  {id:"bloodmoon", name:"Кровавая луна", desc:"Зомби +50%, опыт ×1.5", zMul:1.5, xpMul:1.5},
+  {id:"fog",       name:"Туман",         desc:"Дальность турелей −35%", rangeMul:0.65},
+  {id:"storm",     name:"Гроза",         desc:"Урон теслы +30%", teslaMul:1.3},
+  {id:"silence",   name:"Тишина",        desc:"Зомби не выходят 20 секунд", silence:20},
+  {id:"dust",      name:"Пыльная буря",  desc:"Добыча шахт −30%", mineMul:0.7},
+];
+const CRISES=[
+  {id:"drought",  name:"Засуха",            desc:"Дерево −50%", dur:30},
+  {id:"collapse", name:"Обвал логистики",   desc:"Рейсы вагонеток +40% дольше", dur:30},
+  {id:"goldrush", name:"Золотая лихорадка", desc:"Цены на рынке +40%", dur:30, priceMul:1.4},
+];
+const AUTO_SELL_KEEP={wood:80, stone:80, iron:50, crystal:50, steel:30, concrete:30, fuel:30, cell:15, elec:15, uran:5};
 
 const TECHS=[
   // ЭКОНОМИКА
@@ -740,6 +901,14 @@ const TECHS=[
   {id:"depot2", name:"Логистика складов", desc:"Эффект ауры склада +50%.", cost:3, req:["depot"], branch:"eco", x:480, y:500, icon:"depot"},
   {id:"workshop", name:"Мастерская", desc:"Открывает Мастерскую — башни рядом тратят меньше боеприпасов.", cost:3, req:["mining3"], branch:"eco", x:360, y:500, icon:"workshop"},
   {id:"workshop2", name:"Отладка производства", desc:"Эффект мастерской +50%.", cost:4, req:["workshop"], branch:"eco", x:240, y:500, icon:"workshop"},
+  {id:"concrete", name:"Бетономешалка", desc:"Открывает Бетономешалку: дерево + камень → бетон.", cost:2, req:["mining1"], branch:"eco", x:820, y:330, icon:"concrete"},
+  {id:"steel", name:"Сталеплавильня", desc:"Открывает Сталеплавильню: железо + камень → сталь.", cost:2, req:["mining1"], branch:"eco", x:820, y:220, icon:"steel"},
+  {id:"fuel", name:"Топливный завод", desc:"Открывает Топливный завод: дерево + железо → топливо.", cost:2, req:["mining2"], branch:"eco", x:700, y:120, icon:"fuel"},
+  {id:"cell", name:"Сборка ячеек", desc:"Открывает Сборку ячеек: кристаллы + сталь → ячейки.", cost:3, req:["steel"], branch:"eco", x:940, y:300, icon:"cell"},
+  {id:"elec", name:"Электроцех", desc:"Открывает Электроцех: сталь + кристаллы → электроника.", cost:4, req:["cell"], branch:"eco", x:940, y:180, icon:"elec"},
+  {id:"uran", name:"Урановая шахта", desc:"Открывает Урановую шахту у кристальной жилы.", cost:4, req:["steel","mining3"], branch:"eco", x:1060, y:240, icon:"uran"},
+  {id:"proc1", name:"Автоматизация цехов", desc:"Все цеха перерабатывают сырьё на 15% быстрее.", cost:4, req:["elec"], branch:"eco", x:1060, y:330, icon:"boxes"},
+  {id:"proc2", name:"Конвейеры", desc:"Цеха перерабатывают сырьё ещё на 20% быстрее.", cost:5, req:["proc1"], branch:"eco", x:1180, y:330, icon:"boxes"},
   // СВЯЗЬ
   {id:"router1", name:"Дальний роутер", desc:"Радиус роутера +1 клетка.", cost:1, req:[], branch:"log", x:1080, y:390, icon:"router"},
   {id:"router2", name:"Сверхдальний роутер", desc:"Радиус роутера ещё +1 клетка.", cost:2, req:["router1"], branch:"log", x:1200, y:320, icon:"router"},
@@ -760,6 +929,21 @@ const TECHS=[
   {id:"batch1", name:"Большие вагонетки", desc:"Вместимость каждого рейса +40%.", cost:3, req:["trade2"], branch:"trade", x:460, y:980, icon:"boxes"},
   {id:"mint", name:"Монетный двор", desc:"Открывает Монетный двор — медленно переплавляет железо в монеты.", cost:3, req:["trade2"], branch:"trade", x:340, y:980, icon:"mint"},
   {id:"mint2", name:"Банковское дело", desc:"Монетный двор производит на 50% больше монет.", cost:4, req:["mint"], branch:"trade", x:220, y:1000, icon:"coin"},
+  {id:"market_sq", name:"Рыночная площадь", desc:"Открывает Рыночную площадь: авто-продажа излишков по 70% цены.", cost:2, req:["trade1"], branch:"trade", x:820, y:700, icon:"market_sq"},
+  {id:"exchange", name:"Биржа", desc:"Открывает Биржу: комиссия 8% и моментальная торговля ресурсами.", cost:3, req:["market_sq"], branch:"trade", x:820, y:820, icon:"exchange"},
+  {id:"bank", name:"Банк", desc:"Открывает Банк: 0.5% в день на монеты, кредиты и облигации.", cost:3, req:["exchange"], branch:"trade", x:820, y:940, icon:"bank"},
+  {id:"insurance", name:"Страховая", desc:"Открывает Страховую: возврат 80% при ограблении вагонетки.", cost:3, req:["bank"], branch:"trade", x:940, y:880, icon:"insurance"},
+  {id:"stockterm", name:"Фондовый терминал", desc:"Открывает Фондовый терминал: 8% в день, риск краха 5%.", cost:4, req:["bank"], branch:"trade", x:1040, y:1000, icon:"stockterm"},
+  {id:"contracts", name:"Контракты", desc:"Открывает контракты: выполняй задания за монеты и репутацию.", cost:4, req:["exchange"], branch:"trade", x:1060, y:1140, icon:"contract"},
+  {id:"reputation", name:"Репутация", desc:"Рост репутации +30% (репутация повышает цену продажи до +15%).", cost:4, req:["contracts"], branch:"trade", x:1060, y:1250, icon:"coin"},
+  {id:"taxcut", name:"Таможня", desc:"Налог −25% и комиссия биржи −2% (итого 6%).", cost:4, req:["comcenter"], branch:"trade", x:940, y:1270, icon:"taxoffice"},
+  {id:"taxoffice", name:"Налоговая", desc:"Открывает Налоговую: налог −30% и +5% к цене продажи на всех маршрутах.", cost:3, req:["taxcut"], branch:"trade", x:820, y:1270, icon:"taxoffice"},
+  {id:"depot_trade", name:"Вагонное депо", desc:"Открывает Вагонное депо: 2-й слот вагонетки, +30% скорость, экспресс-маршрут.", cost:3, req:["caravan1"], branch:"trade", x:340, y:1160, icon:"depot_trade"},
+  {id:"export_term", name:"Экспортный терминал", desc:"Открывает Экспортный терминал: маршрут «Экспорт» от 100 ед.", cost:4, req:["exchange"], branch:"trade", x:460, y:1160, icon:"export_term"},
+  {id:"port", name:"Порт", desc:"Открывает Порт: маршрут ×2 к цене без риска.", cost:5, req:["depot_trade","export_term"], branch:"trade", x:580, y:1160, icon:"port"},
+  {id:"auction", name:"Аукционный дом", desc:"Открывает Аукционный дом: ежедневные лоты со скидкой.", cost:3, req:["bank"], branch:"trade", x:700, y:1160, icon:"auction"},
+  {id:"comcenter", name:"Торговый центр", desc:"Открывает Торговый центр: +10% к продаже и +1.5 монеты/с.", cost:4, req:["bank"], branch:"trade", x:820, y:1160, icon:"comcenter"},
+  {id:"blackmarket", name:"Чёрный рынок", desc:"Открывает Чёрный рынок: маршрут ×2.5 с риском 30%.", cost:4, req:["mint2"], branch:"trade", x:220, y:1160, icon:"blackmarket"},
   // ЯДРО И СТЕНЫ
   {id:"hp1", name:"Ядро +150 HP", desc:"Максимальное здоровье ядра +150.", cost:1, req:[], branch:"hp", x:920, y:760, icon:"heart"},
   {id:"hp2", name:"Ядро +300 HP", desc:"Максимальное здоровье ядра +300.", cost:2, req:["hp1"], branch:"hp", x:920, y:880, icon:"heart"},
@@ -802,6 +986,12 @@ const TECHS=[
   {id:"sniper", name:"Снайпер", desc:"Открывает Снайпера — точный выстрел на огромной дистанции.", cost:4, req:["mortar"], branch:"def", x:1780, y:600, icon:"sniper"},
   {id:"flame", name:"Огнемёт", desc:"Открывает Огнемёт — короткий конус огня и поджог.", cost:4, req:["frost"], branch:"def", x:1780, y:240, icon:"flame"},
   {id:"ammo1", name:"Экономия боеприпасов", desc:"Все башни тратят на 20% меньше ресурсов на выстрел.", cost:3, req:["tower3"], branch:"def", x:1780, y:720, icon:"boxes"},
+  {id:"watchtower", name:"Дозорная вышка", desc:"Открывает Дозорную вышку: +10% дальности турелей в радиусе 2.", cost:2, req:["tower1"], branch:"def", x:1180, y:720, icon:"watchtower"},
+  {id:"radar", name:"Радар", desc:"Открывает Радар: +15% дальности турелей в радиусе 4.", cost:3, req:["watchtower"], branch:"def", x:1300, y:840, icon:"radar"},
+  {id:"firewall", name:"Огненная стена", desc:"Открывает Огненную стену: круговой поджог зомби вблизи.", cost:3, req:["tower2"], branch:"def", x:1180, y:480, icon:"firewall"},
+  {id:"minefield", name:"Минное поле", desc:"Открывает Минное поле: периодический взрыв по площади.", cost:3, req:["firewall"], branch:"def", x:1300, y:240, icon:"minefield"},
+  {id:"shieldgen", name:"Щитовой генератор", desc:"Открывает Щитовой генератор: щит ядра 400 HP за уровень.", cost:4, req:["tesla"], branch:"def", x:1300, y:360, icon:"shieldgen"},
+  {id:"reactor", name:"Реактор", desc:"Открывает Реактор — построй его у ядра 15 уровня, чтобы победить.", cost:6, req:["elec","shieldgen"], branch:"def", x:1180, y:120, icon:"reactor"},
 ];
 
 let S=null, selectedType=null, demolishMode=false, speedMul=1, soundOn=true, paused=false;
@@ -820,8 +1010,14 @@ function newGame(){
     nodes:[], nodeMap:{},
     buildings:[], zombies:[], bullets:[], particles:[], floaters:[], lightning:[], packets:[], caravans:[], zshots:[], flames:[],
     dust:[], decor:[], rubble:{},
-    res:{wood:45, stone:25, iron:8, crystal:0},
+    res:{wood:70, stone:45, iron:12, crystal:2, steel:0, concrete:0, fuel:0, cell:0, elec:0, uran:0},
     coins:0,
+    market:Object.assign({},BASE_PRICE), marketTrend:{}, pressure:{}, inflation:1, rep:50, marketEvent:null,
+    loan:0, loanDays:0, bonds:[], fund:0, fundOk:true, auction:null, contracts:[], contractSeq:0,
+    crisis:null, nightEvent:null, silenceT:0,
+    shield:0, shieldMax:0, shieldHit:0,
+    nightLosses:0, win:false,
+    stats:{sold:0,bought:0,trades:0,robbed:0,earned:0,taxes:0,contracts:0},
     day:1, phase:"day", phaseT:DAY_T,
     kills:0, built:0,
     coreHP:520, coreMax:520,
@@ -829,7 +1025,7 @@ function newGame(){
     shake:0, over:false,
     xp:0, level:1, points:0,
     tech:{},
-    mods:{dmg:1, rate:1, wall:1, crit:0, critMul:2, routerR:3, range:1, rof:1, splash:1, chain:0, heal:1, passive:1, sell:1, buy:1, regen:0, tradeSpeed:1, batch:1, slow:0, bossDmg:1, depot:1, workshop:1, mint:1, ammo:1},
+    mods:{dmg:1, rate:1, wall:1, crit:0, critMul:2, routerR:3, range:1, rof:1, splash:1, chain:0, heal:1, passive:1, sell:1, buy:1, regen:0, tradeSpeed:1, batch:1, slow:0, bossDmg:1, depot:1, workshop:1, mint:1, ammo:1, proc:1, tax:1, fee:0.15, repGain:1},
     placingBase:true, baseSet:false, basePreview:null,
     bossSpawned:false, bossActive:false, bossTimer:0, bossesToSpawn:0,
     difficulty:selectedDifficulty,
@@ -926,8 +1122,8 @@ function addCluster(tx,ty,type){
 function generateWorld(){
   const types=["wood","wood","wood","stone","stone","stone","iron","iron","crystal"];
   let placed=0, tries=0;
-  const target=95;
-  while(placed<target && tries<15000){
+  const target=150;
+  while(placed<target && tries<25000){
     tries++;
     const tx=2+Math.floor(Math.random()*(MAP_W-4));
     const ty=2+Math.floor(Math.random()*(MAP_H-4));
@@ -1083,7 +1279,7 @@ function calcMods(){
   const t=S.tech;
   let dmg=1, rate=1, wall=1, crit=0, critMul=2, routerR=3;
   let range=1, rof=1, splash=1, chain=0, heal=1, passive=1, sell=1, buy=1, regen=0;
-  let tradeSpeed=1, batch=1, slow=0, bossDmg=1, depot=1, workshop=1, mint=1, ammo=1;
+  let tradeSpeed=1, batch=1, slow=0, bossDmg=1, depot=1, workshop=1, mint=1, ammo=1, proc=1, tax=1, fee=0.15, repGain=1;
   if(t.mining1) rate*=1.15;
   if(t.mining2) rate*=1.2;
   if(t.mining3) rate*=1.25;
@@ -1138,7 +1334,11 @@ function calcMods(){
   if(t.batch1) batch*=1.4;
   if(t.regen1) regen+=1.5;
   if(t.regen2) regen+=2.5;
-  S.mods={dmg,rate,wall,crit,critMul,routerR,range,rof,splash,chain,heal,passive,sell,buy,regen,tradeSpeed,batch,slow,bossDmg,depot,workshop,mint,ammo};
+  if(t.taxcut){tax*=0.75;fee-=0.02;}
+  if(t.reputation)repGain*=1.3;
+  if(t.proc1)proc*=1.15;
+  if(t.proc2)proc*=1.2;
+  S.mods={dmg,rate,wall,crit,critMul,routerR,range,rof,splash,chain,heal,passive,sell,buy,regen,tradeSpeed,batch,slow,bossDmg,depot,workshop,mint,ammo,proc,tax,fee,repGain};
 }
 
 function updateLinks(){
@@ -1163,10 +1363,12 @@ function updateLinks(){
     }
   }
 
+  const act={};
+  let shieldMax=0;
   for(const b of S.buildings){
     const def=BUILDINGS[b.type];
     if(!def)continue;
-    if(def.supply||def.dmg||def.healRate||def.trade||def.auraRange||def.coinRate){
+    if(b.type!=="core"&&b.type!=="wall"&&b.type!=="router"){
       b.linked=false;
       b.route=null;
       for(const r of routers){
@@ -1178,8 +1380,22 @@ function updateLinks(){
       }
       b.path=(b.linked&&b.route)?buildPath(b):null;
     }
+    if(b.linked){
+      act[b.type]=(act[b.type]||0)+1;
+      if(b.type==="shieldgen")shieldMax+=def.shield*(1+0.5*(b.lvl-1));
+    }
   }
+  S.active=act;
+  const prevShieldMax=S.shieldMax||0;
+  S.shieldMax=shieldMax;
+  if(shieldMax>0){
+    // первый генератор или рост максимума (новая постройка/улучшение) сразу заполняет прибавку щита
+    if(!S.shieldInit){S.shield=shieldMax;S.shieldInit=true;}
+    else if(shieldMax>prevShieldMax)S.shield=(S.shield||0)+(shieldMax-prevShieldMax);
+    S.shield=Math.min(S.shield,shieldMax);
+  }else S.shield=0;
 }
+function hasActive(type){return !!(S&&S.active&&S.active[type]>0);}
 
 function buildPath(b){
   const pts=[{x:b.tx+0.5,y:b.ty+0.5}];
@@ -1228,6 +1444,21 @@ function ammoFor(b,def){
   const a=def.ammo||{res:"iron",use:def.ammoUse||0};
   return {res:a.res,use:a.use*(S.mods.ammo||1)*(1-workshopSave(b))};
 }
+function rangeAuraBonus(b){
+  let bonus=0;
+  if(!S||!S.buildings)return 0;
+  for(const o of S.buildings){
+    const od=BUILDINGS[o.type];
+    if(!od||!od.rangeBoost||!od.auraRange||!o.linked)continue;
+    if(Math.hypot(o.tx-b.tx,o.ty-b.ty)<=od.auraRange+0.5)bonus+=od.rangeBoost*(1+0.25*((o.lvl||1)-1));
+  }
+  return Math.min(0.9,bonus);
+}
+function turretRange(b,def){
+  let r=def.range*S.mods.range*(1+rangeAuraBonus(b));
+  if(S.nightEvent&&S.nightEvent.rangeMul)r*=S.nightEvent.rangeMul;
+  return r;
+}
 
 function canAfford(cost){
   for(const k in cost){
@@ -1255,6 +1486,11 @@ function canPlaceAt(type,tx,ty){
   if(S.rubble&&S.rubble[tx+","+ty]>0)return false;
   const def=BUILDINGS[type];
   if(def&&def.nodeType&&!findAdjacentNode(tx,ty,def.nodeType))return false;
+  if(def&&def.needBase&&S.baseLevel<def.needBase)return false;
+  if(def&&def.nearCore){
+    const c=getCore();
+    if(!c||Math.max(Math.abs(c.tx-tx),Math.abs(c.ty-ty))>1)return false;
+  }
   return true;
 }
 
@@ -1314,10 +1550,16 @@ function tryPlace(tx,ty){
   if(def.nodeType&&!findAdjacentNode(tx,ty,def.nodeType)){
     flash("Нужна подходящая жила рядом");return;
   }
+  if(def.needBase&&S.baseLevel<def.needBase){flash("Нужно ядро "+def.needBase+" уровня");return}
+  if(def.nearCore){
+    const c=getCore();
+    if(!c||Math.max(Math.abs(c.tx-tx),Math.abs(c.ty-ty))>1){flash("Реактор ставится вплотную к ядру");return}
+  }
   if(!canAfford(def.cost)){flash("Не хватает ресурсов");return}
   payCost(def.cost);
   if(placeBuilding(selectedType,tx,ty,false)){
     spawnParticles(tx+0.5,ty+0.5,"#7ea8ff",10);
+    if(selectedType==="reactor")triggerWin();
   }else{
     for(const k in def.cost)S.res[k]+=def.cost[k];
     flash("Не удалось построить");
@@ -1418,8 +1660,14 @@ function unlockTech(id){
   if(id==="hp4"){S.coreMax+=700;S.coreHP+=700;const c=getCore();if(c){c.maxHp=S.coreMax;c.hp=S.coreHP;}}
   calcMods();
   updateLinks();
-  if(["cannon","tesla","healer","mortar","frost","sniper","flame","depot","workshop","mint"].includes(id))flash("Открыто: "+t.name);
+  if(id==="contracts"){
+    while(S.contracts.length<3)generateContract();
+    flash("Открыто: "+t.name+" — 3 контракта во вкладке экономики (E)");
+  }else if(["cannon","tesla","healer","mortar","frost","sniper","flame","depot","workshop","mint","steel","concrete","fuel","cell","elec","uran","market_sq","exchange","bank","insurance","stockterm","depot_trade","export_term","port","auction","comcenter","blackmarket","taxoffice","firewall","watchtower","radar","minefield","shieldgen","reactor","proc1","proc2","taxcut","reputation"].includes(id)){
+    flash("Открыто: "+t.name);
+  }
   if(tradePostOpen)renderTradePanel();
+  if(econOpen)renderEcon();
   renderTechTree();
   updateHUD(true);
 }
@@ -1471,7 +1719,7 @@ function clampTreePan(){
   const r=vp.getBoundingClientRect();
   const s=treeBaseScale*treeZoom;
   const maxX=Math.max(0,(1840*s-r.width)/2)+30;
-  const maxY=Math.max(0,(1160*s-r.height)/2)+30;
+  const maxY=Math.max(0,(1340*s-r.height)/2)+30;
   treePanX=Math.max(-maxX,Math.min(maxX,treePanX));
   treePanY=Math.max(-maxY,Math.min(maxY,treePanY));
 }
@@ -1494,7 +1742,7 @@ function resizeTree(){
   if(!vp)return;
   const r=vp.getBoundingClientRect();
   if(r.width<=0||r.height<=0)return;
-  treeBaseScale=Math.min(r.width/1840, r.height/1160)*0.98;
+  treeBaseScale=Math.min(r.width/1840, r.height/1340)*0.98;
   clampTreePan();
   applyTreeTransform();
 }
@@ -1647,6 +1895,7 @@ document.getElementById("tree-open-btn").onclick=()=>{
 function openTree(){
   if(!S||S.placingBase)return;
   if(tradePostOpen)closeTradePanel();
+  if(econOpen)closeEcon();
   if(paused)togglePause();
   treeOpen=true;
   treeZoom=1;treePanX=0;treePanY=0;
@@ -1680,6 +1929,16 @@ function startNight(){
   S.bossesToSpawn=bossNight?bossCountForDay(S.day):0;
   S.spawnQueue=Math.floor(8+S.day*4+S.day*S.day*0.35);
   if(bossNight)S.spawnQueue=Math.floor(S.spawnQueue*0.75);
+  // ночное событие
+  S.nightEvent=null; S.silenceT=0;
+  if(S.day>=2&&Math.random()<0.38){
+    const ev=NIGHT_EVENTS[Math.floor(Math.random()*NIGHT_EVENTS.length)];
+    S.nightEvent=ev;
+    if(ev.zMul)S.spawnQueue=Math.floor(S.spawnQueue*ev.zMul);
+    if(ev.silence)S.silenceT=ev.silence;
+    flash("Событие ночи: "+ev.name+" — "+ev.desc);
+  }
+  S.nightLosses=0;
   S.spawnTimer=0.5;
   const bn=document.getElementById("banner");
   document.getElementById("night-num").textContent=S.day;
@@ -1690,14 +1949,120 @@ function startNight(){
   updateLinks();
 }
 
-function startDay(){
+function tickCrisis(dt){
+  if(!S)return;
+  if(S.crisis){
+    S.crisis.t-=dt;
+    if(S.crisis.t<=0){
+      flash("Кризис закончился: "+S.crisis.name);
+      S.crisis=null;
+    }
+    return;
+  }
+  if(S.day>1&&S.phase==="day"&&Math.random()<0.0022*dt){
+    const ev=CRISES[Math.floor(Math.random()*CRISES.length)];
+    S.crisis=Object.assign({},ev,{t:ev.dur||30});
+    flash("Кризис: "+ev.name+" — "+ev.desc);
+  }
+}
+
+function startDay(fromNight){
+  const finishedNight=!!fromNight||S.phase==="night";
   S.phase="day";
+  S.nightEvent=null; S.silenceT=0;
+  S.crisis=null;
+  if(finishedNight)checkContracts("night");
   S.day++;
   S.phaseT=DAY_T;
   S.coreHP=Math.min(S.coreMax,S.coreHP+20+S.baseLevel*4);
   const c=getCore(); if(c){c.hp=S.coreHP;c.maxHp=S.coreMax;}
   for(const b of S.buildings)b.hp=Math.min(b.maxHp,b.hp+b.maxHp*0.3);
+  dailyMarket();
+  dailyFinance();
   updateLinks();
+  checkContracts("day");
+}
+
+function dailyMarket(){
+  // инфляция и цены
+  S.inflation=Math.min(2,(S.inflation||1)*1.01);
+  if(S.marketEvent){S.marketEvent.days--;if(S.marketEvent.days<=0)S.marketEvent=null;}
+  if(Math.random()<0.30){
+    const k=RES_LIST[Math.floor(Math.random()*RES_LIST.length)];
+    const up=Math.random()<0.5;
+    S.marketEvent={res:k,mul:up?1.5:0.6,days:3};
+  }
+  for(const k of RES_LIST){
+    const base=(BASE_PRICE[k]||1)*S.inflation;
+    const cur=S.market[k]||base;
+    const pr=(S.pressure[k]||0);
+    let p=cur+(base-cur)*0.15+(Math.random()-0.5)*0.3*base-pr*base*0.05;
+    p=Math.max(base*0.4,Math.min(base*2.5,p));
+    S.marketTrend[k]=p>cur*1.02?"up":p<cur*0.98?"dn":"flat";
+    S.market[k]=Math.round(p*100)/100;
+    S.pressure[k]=pr*0.5;
+  }
+}
+function dailyFinance(){
+  const coins0=S.coins||0;
+  // банк: 0.5% в день на монеты до 5000
+  if(hasActive("bank")&&coins0>0){
+    const inc=Math.min(coins0,5000)*0.005;
+    S.coins+=inc;
+  }
+  // ежедневный налог (растёт с днём; снижают «Таможня» и «Налоговая»)
+  const tax=taxAmount();
+  if(tax>0&&(S.coins||0)>0){
+    const paid=Math.min(S.coins,tax);
+    S.coins-=paid;
+    if(S.stats)S.stats.taxes=(S.stats.taxes||0)+paid;
+  }
+  // кредит: 4% в день
+  if(S.loan>0){
+    S.loan=Math.round(S.loan*1.04);
+    S.loanDays=(S.loanDays||0)+1;
+    const pay=Math.min(S.coins||0,Math.ceil(S.loan*0.25));
+    if((S.coins||0)>=S.loan){S.coins-=S.loan;S.loan=0;S.loanDays=0;flash("Кредит погашен");}
+    else if(pay>0){S.coins-=pay;S.loan-=pay;}
+  }
+  // облигации: 5 дней → 135 за 100
+  for(let i=(S.bonds||[]).length-1;i>=0;i--){
+    const bd=S.bonds[i];
+    bd.days--;
+    if(bd.days<=0){
+      S.coins=(S.coins||0)+bd.payout;
+      S.bonds.splice(i,1);
+      addFloater(getCore().tx+0.5,getCore().ty-0.5,"+"+bd.payout+" мон. (облигация)","coins");
+      flash("Облигация погашена: +"+bd.payout+" монет");
+    }
+  }
+  // фондовый терминал: 8%/день, риск краха 5%/день
+  if(S.fund>0){
+    if(hasActive("stockterm")){
+      if(Math.random()<0.05){
+        const lost=Math.round(S.fund*0.4);
+        S.fund-=lost;S.fundOk=false;
+        flash("Крах фонда! Потеряно 40% вклада (−"+lost+" мон.)");
+      }else{
+        S.fund=Math.round(S.fund*1.08);S.fundOk=true;
+      }
+    }
+  }
+  // аукцион
+  if(hasActive("auction")){
+    const k=RES_LIST[Math.floor(Math.random()*RES_LIST.length)];
+    const disc=0.3+Math.random()*0.15;
+    const qty=Math.max(10,Math.round(15+5*S.day+(k==="uran"?4:0)));
+    S.auction={res:k,qty,disc,price:Math.max(1,Math.round(qty*S.market[k]*(1-disc))),day:S.day};
+  }else S.auction=null;
+  // контракты
+  if(S.tech&&S.tech.contracts){
+    while(S.contracts.length<3)generateContract();
+    for(let i=S.contracts.length-1;i>=0;i--){
+      S.contracts[i].days--;
+      if(S.contracts[i].days<=0)S.contracts.splice(i,1);
+    }
+  }
 }
 
 function tickPhase(dt){
@@ -1711,9 +2076,12 @@ function tickPhase(dt){
       S.coreHP=Math.min(S.coreMax,S.coreHP+S.mods.regen*dt);
       const cc=getCore(); if(cc)cc.hp=S.coreHP;
     }
+    tickShield(dt);
+    tickCrisis(dt);
     if(S.phaseT<=0)startNight();
   } else {
     tickEconomy(dt);
+    tickShield(dt);
     if(!isBossNight){
       S.phaseT-=dt;
     } else {
@@ -1730,8 +2098,9 @@ function tickPhase(dt){
       }
     }
     
+    if(S.silenceT>0)S.silenceT=Math.max(0,S.silenceT-dt);
     S.spawnTimer-=dt;
-    if(S.spawnTimer<=0 && S.spawnQueue>0 && S.zombies.length<MAX_ZOMBIES){
+    if(S.spawnTimer<=0 && S.spawnQueue>0 && S.zombies.length<MAX_ZOMBIES && !(S.silenceT>0)){
       const burst=Math.min(S.spawnQueue,1+Math.floor(S.day/4),MAX_ZOMBIES-S.zombies.length);
       for(let i=0;i<burst;i++)spawnZombie();
       S.spawnQueue-=burst;
@@ -1742,13 +2111,13 @@ function tickPhase(dt){
       const bossAlive=S.zombies.some(z=>z.boss&&!z.dead);
       if(S.bossesToSpawn<=0 && S.bossSpawned && !bossAlive){
         S.bossActive=false;
-        startDay();
+        startDay(true);
       }
     } else {
       if(S.spawnQueue<=0 && S.zombies.length===0){
-        startDay();
+        startDay(true);
       } else if(S.phaseT<=0){
-        startDay();
+        startDay(true);
       }
     }
   }
@@ -1762,13 +2131,16 @@ function passiveMul(){
 function tickEconomy(dt){
   // пассивная добыча ядра — страховка от полного нуля
   const pm=passiveMul();
-  S.res.wood+=PASSIVE_RATE.wood*pm*dt;
+  const drought=droughtMul(), dust=dustMul();
+  S.res.wood+=PASSIVE_RATE.wood*pm*dt*drought;
   S.res.stone+=PASSIVE_RATE.stone*pm*dt;
   for(const b of S.buildings){
     const def=BUILDINGS[b.type];
     if(!def)continue;
     if(def.supply&&b.linked){
-      const mul=S.mods.rate*lvlOut(b.lvl)*S.resMul*productionBoost(b);
+      let mul=S.mods.rate*lvlOut(b.lvl)*S.resMul*productionBoost(b);
+      if(def.supply!=="stone")mul*=dust;
+      if(def.supply==="wood")mul*=drought;
       const r=def.rate*mul*dt;
       S.res[def.supply]+=r;
       b.pkt=(b.pkt||0)+dt*mul*1.2;
@@ -1777,6 +2149,28 @@ function tickEconomy(dt){
         if(b.path&&b.path.length>1&&S.packets.length<100){
           const col=NODE_PACKET_COLOR[def.supply]||"#a5b4fc";
           S.packets.push({path:b.path, t:0, color:col, size:2.4, speed:3.5});
+        }
+      }
+    }
+    if(def.conv&&b.linked){
+      const lv=lvlOut(b.lvl)*(S.mods.proc||1);
+      const want=def.conv.rate*lv*dt;
+      let f=1;
+      for(const k in def.conv.in){
+        const need=def.conv.in[k]*lv*dt;
+        if(need>1e-9)f=Math.min(f,(S.res[k]||0)/need);
+      }
+      f=Math.max(0,Math.min(1,f));
+      if(f>0.001){
+        for(const k in def.conv.in)S.res[k]=Math.max(0,(S.res[k]||0)-def.conv.in[k]*lv*dt*f);
+        S.res[def.conv.out]=(S.res[def.conv.out]||0)+want*f;
+        b.pkt=(b.pkt||0)+dt*lv*f;
+        while((b.pkt||0)>=1){
+          b.pkt-=1;
+          if(b.path&&b.path.length>1&&S.packets.length<100){
+            const col=NODE_PACKET_COLOR[def.conv.out]||"#a5b4fc";
+            S.packets.push({path:b.path, t:0, color:col, size:2.4, speed:3.5});
+          }
         }
       }
     }
@@ -1789,6 +2183,43 @@ function tickEconomy(dt){
         S.coins=(S.coins||0)+rate*dt;
       }
     }
+    if(b.type==="comcenter"&&b.linked){
+      S.coins=(S.coins||0)+1.5*lvlOut(b.lvl)*dt;
+    }
+  }
+  // рыночная площадь: авто-продажа излишков
+  S._msqT=(S._msqT||0)+dt;
+  if(S._msqT>=1){
+    S._msqT-=1;
+    let best=0,mb=null;
+    for(const b of S.buildings)if(b.type==="market_sq"&&b.linked&&b.lvl>best){best=b.lvl;mb=b;}
+    if(mb){
+      const cap=60*Math.pow(1.2,best-1);
+      let totalGain=0;
+      for(const k of RES_LIST){
+        const keep=AUTO_SELL_KEEP[k]||40;
+        const have=S.res[k]||0;
+        if(have<=keep)continue;
+        const q=Math.min(cap,have-keep);
+        if(q<1)continue;
+        const gain=Math.round(q*sellPrice(k,null)*(1-hasActive("exchange")?0.8:0.7));
+        if(gain<=0)continue;
+        S.res[k]-=q;
+        S.coins=(S.coins||0)+gain;
+        totalGain+=gain;
+        S.pressure[k]=(S.pressure[k]||0)+q*0.008;
+        if(S.stats)S.stats.sold+=q;
+      }
+      if(totalGain>0)addFloater(mb.tx+0.5,mb.ty-0.35,"+"+totalGain+" мон.","coins");
+    }
+  }
+}
+
+function tickShield(dt){
+  if(!S)return;
+  S.shieldHit=Math.max(0,(S.shieldHit||0)-dt);
+  if(S.shieldMax>0&&S.shieldHit<=0){
+    S.shield=Math.min(S.shieldMax,(S.shield||0)+5*dt);
   }
 }
 
@@ -1827,16 +2258,21 @@ function spawnBoss(){
   const p=spawnRingPoint(rr.minR+1,rr.maxR+2);
   const x=p.x,y=p.y;
   const d=S.day;
-  let kind="boss", hp=(300+d*80+d*d*14)*S.hpMul, speed=1.45, dmg=20+d*2.2, size=1.05, c1="#ff8f9a", c2="#c43b55";
-  if(d%15===0){
-    kind="king"; hp*=1.6; speed=1.3; dmg*=1.35; size=1.3; c1="#d9a0f0"; c2="#8a4bb8";
-  }else if(d%10===0){
-    kind="warlord"; hp*=1.25; speed=1.75; dmg*=1.2; size=1.12; c1="#ffb07a"; c2="#c9653a";
-  }
+  const cyc=["butcher","spitter","goliath","brood","warlord"];
+  let kind=cyc[(Math.max(1,Math.floor(d/5))-1)%cyc.length];
+  if(d%25===0)kind="king";
+  let hp=(300+d*80+d*d*14)*S.hpMul, speed=1.45, dmg=20+d*2.2, size=1.05, c1="#ff8f9a", c2="#c43b55";
+  if(kind==="king"){ hp*=1.6; speed=1.3; dmg*=1.35; size=1.3; c1="#d9a0f0"; c2="#8a4bb8"; }
+  else if(kind==="warlord"){ hp*=1.25; speed=1.75; dmg*=1.2; size=1.12; c1="#ffb07a"; c2="#c9653a"; }
+  else if(kind==="goliath"){ hp*=1.7; speed=1.05; dmg*=1.45; size=1.32; c1="#d6b08a"; c2="#8a5f3c"; }
+  else if(kind==="brood"){ hp*=1.15; speed=1.25; size=1.18; c1="#efb6cf"; c2="#a25e82"; }
+  else if(kind==="spitter"){ hp*=0.95; speed=1.3; dmg*=0.85; size=1.0; c1="#c4e6b4"; c2="#6f9d62"; }
+  const bossNames={butcher:"МЯСНИК",spitter:"ПЛЕВУН",goliath:"ГОЛИАФ",brood:"МАТКА",warlord:"ПОЛКОВОДЕЦ",king:"КОРОЛЬ"};
+  flash("БОСС: "+(bossNames[kind]||"БОСС")+"!");
   S.zombies.push({
     x,y,hp,maxHp:hp,speed,dmg,
     attackCd:0,target:null,wobble:0,size,
-    c1,c2,boss:true,bossKind:kind,dead:false,type:"boss",slowT:0,slowAmt:0,burnT:0,burnDps:0
+    c1,c2,boss:true,bossKind:kind,dead:false,type:"boss",slowT:0,slowAmt:0,burnT:0,burnDps:0,shootCd:2,sumCd:4
   });
 }
 
@@ -1859,38 +2295,42 @@ function spawnZombie(){
   const baseDmg=4+d*0.8;
 
   const r=Math.random();
-  const giantChance=d>=14?Math.min(0.08,0.03+(d-14)*0.002):0;
-  const tankChance=d>=3?Math.min(0.16,0.10+(d-3)*0.002):0;
-  const armoredChance=d>=8?Math.min(0.14,0.06+(d-8)*0.003):0;
-  const fastChance=d>=2?0.14:0;
-  const explChance=d>=5?Math.min(0.10,0.06+(d-5)*0.002):0;
-  const shamanChance=d>=9?Math.min(0.05,0.02+(d-9)*0.0015):0;
-  const spitterChance=d>=6?Math.min(0.10,0.05+(d-6)*0.0025):0;
-  const splitterChance=d>=10?Math.min(0.08,0.03+(d-10)*0.002):0;
-  const leaperChance=d>=4?Math.min(0.10,0.05+(d-4)*0.0025):0;
-  let z;
-  const c=giantChance;
-  if(r<c){
-    z={hp:baseHP*6.0,speed:baseSpeed*0.45,dmg:baseDmg*2.5,size:0.72,c1:"#b8a4ea",c2:"#6d58a8",type:"giant"};
-  } else if(r<c+tankChance){
-    z={hp:baseHP*3.0,speed:baseSpeed*0.6,dmg:baseDmg*1.7,size:0.56,c1:"#c2cedd",c2:"#73839a",type:"tank"};
-  } else if(r<c+tankChance+armoredChance){
-    z={hp:baseHP*2.4,speed:baseSpeed*0.82,dmg:baseDmg*1.35,size:0.52,c1:"#aebbd0",c2:"#56677e",type:"armored"};
-  } else if(r<c+tankChance+armoredChance+fastChance){
-    z={hp:baseHP*0.55,speed:baseSpeed*1.5,dmg:baseDmg*0.85,size:0.36,c1:"#f6d0b0",c2:"#b9835e",type:"fast"};
-  } else if(r<c+tankChance+armoredChance+fastChance+explChance){
-    z={hp:baseHP*0.85,speed:baseSpeed*1.1,dmg:baseDmg*0.95,size:0.46,c1:"#ff9d9d",c2:"#c94a5a",type:"exploder"};
-  } else if(r<c+tankChance+armoredChance+fastChance+explChance+shamanChance){
-    z={hp:baseHP*1.25,speed:baseSpeed*0.95,dmg:baseDmg*0.75,size:0.46,c1:"#a9e4c0",c2:"#5a9d7a",type:"shaman",healT:0};
-  } else if(r<c+tankChance+armoredChance+fastChance+explChance+shamanChance+spitterChance){
-    z={hp:baseHP*1.1,speed:baseSpeed*0.9,dmg:baseDmg*0.75,size:0.44,c1:"#c4e6b4",c2:"#6f9d62",type:"spitter",shootCd:1+Math.random()};
-  } else if(r<c+tankChance+armoredChance+fastChance+explChance+shamanChance+spitterChance+splitterChance){
-    z={hp:baseHP*1.6,speed:baseSpeed*0.85,dmg:baseDmg*0.9,size:0.48,c1:"#efb6cf",c2:"#a25e82",type:"splitter"};
-  } else if(r<c+tankChance+armoredChance+fastChance+explChance+shamanChance+spitterChance+splitterChance+leaperChance){
-    z={hp:baseHP*0.75,speed:baseSpeed*1.3,dmg:baseDmg*0.95,size:0.4,c1:"#f7d2ba",c2:"#bd8064",type:"leaper",leapCd:2+Math.random()*2};
-  } else {
-    z={hp:baseHP,speed:baseSpeed,dmg:baseDmg,size:0.42,c1:"#c7b8f2",c2:"#7a67b8",type:"normal"};
-  }
+  const ch=[
+    ["giant", d>=14?Math.min(0.08,0.03+(d-14)*0.002):0],
+    ["tank", d>=3?Math.min(0.16,0.10+(d-3)*0.002):0],
+    ["armored", d>=8?Math.min(0.14,0.06+(d-8)*0.003):0],
+    ["fast", d>=2?0.14:0],
+    ["exploder", d>=5?Math.min(0.10,0.06+(d-5)*0.002):0],
+    ["shaman", d>=9?Math.min(0.05,0.02+(d-9)*0.0015):0],
+    ["spitter", d>=6?Math.min(0.10,0.05+(d-6)*0.0025):0],
+    ["splitter", d>=10?Math.min(0.08,0.03+(d-10)*0.002):0],
+    ["leaper", d>=4?Math.min(0.10,0.05+(d-4)*0.0025):0],
+    ["flyer", d>=7?Math.min(0.08,0.04+(d-7)*0.003):0],
+    ["digger", d>=9?Math.min(0.07,0.035+(d-9)*0.0025):0],
+    ["shield", d>=11?Math.min(0.07,0.03+(d-11)*0.002):0],
+    ["necro", d>=12?Math.min(0.06,0.025+(d-12)*0.002):0],
+    ["elite", d>=13?Math.min(0.06,0.025+(d-13)*0.0025):0],
+  ];
+  let type="normal", acc=0;
+  for(const [tn,chance] of ch){ acc+=chance; if(r<acc){ type=tn; break; } }
+  const T={
+    giant:{hp:baseHP*6.0,speed:baseSpeed*0.45,dmg:baseDmg*2.5,size:0.72,c1:"#b8a4ea",c2:"#6d58a8"},
+    tank:{hp:baseHP*3.0,speed:baseSpeed*0.6,dmg:baseDmg*1.7,size:0.56,c1:"#c2cedd",c2:"#73839a"},
+    armored:{hp:baseHP*2.4,speed:baseSpeed*0.82,dmg:baseDmg*1.35,size:0.52,c1:"#aebbd0",c2:"#56677e"},
+    fast:{hp:baseHP*0.55,speed:baseSpeed*1.5,dmg:baseDmg*0.85,size:0.36,c1:"#f6d0b0",c2:"#b9835e"},
+    exploder:{hp:baseHP*0.85,speed:baseSpeed*1.1,dmg:baseDmg*0.95,size:0.46,c1:"#ff9d9d",c2:"#c94a5a"},
+    shaman:{hp:baseHP*1.25,speed:baseSpeed*0.95,dmg:baseDmg*0.75,size:0.46,c1:"#a9e4c0",c2:"#5a9d7a",healT:0},
+    spitter:{hp:baseHP*1.1,speed:baseSpeed*0.9,dmg:baseDmg*0.75,size:0.44,c1:"#c4e6b4",c2:"#6f9d62",shootCd:1+Math.random()},
+    splitter:{hp:baseHP*1.6,speed:baseSpeed*0.85,dmg:baseDmg*0.9,size:0.48,c1:"#efb6cf",c2:"#a25e82"},
+    leaper:{hp:baseHP*0.75,speed:baseSpeed*1.3,dmg:baseDmg*0.95,size:0.4,c1:"#f7d2ba",c2:"#bd8064",leapCd:2+Math.random()*2},
+    flyer:{hp:baseHP*0.7,speed:baseSpeed*1.35,dmg:baseDmg*0.8,size:0.4,c1:"#ffe0a3",c2:"#c08a3a"},
+    digger:{hp:baseHP*1.5,speed:baseSpeed*0.95,dmg:baseDmg*0.9,size:0.46,c1:"#d6b08a",c2:"#8a5f3c"},
+    shield:{hp:baseHP*1.9,speed:baseSpeed*0.8,dmg:baseDmg*0.7,size:0.5,c1:"#a7c7f2",c2:"#4f6fa8"},
+    necro:{hp:baseHP*1.3,speed:baseSpeed*0.9,dmg:baseDmg*0.8,size:0.46,c1:"#c9b6f2",c2:"#6b4fae"},
+    elite:{hp:baseHP*3.2,speed:baseSpeed*1.05,dmg:baseDmg*1.6,size:0.58,c1:"#ffd98a",c2:"#b8792a"},
+    normal:{hp:baseHP,speed:baseSpeed,dmg:baseDmg,size:0.42,c1:"#c7b8f2",c2:"#7a67b8"},
+  };
+  const z=Object.assign({type},T[type]||T.normal);
   z.x=x;z.y=y;z.maxHp=z.hp;z.attackCd=0;z.target=null;z.wobble=Math.random()*10;z.dead=false;z.slowT=0;z.slowAmt=0;z.burnT=0;z.burnDps=0;
   S.zombies.push(z);
 }
@@ -1965,6 +2405,25 @@ function tickZombies(dt){
     if(z.slowT>0)z.slowT-=dt;
     const spdMul=z.slowT>0?(1-(z.slowAmt||0)):1;
 
+    // некромант призывает подкрепление
+    if(z.type==="necro"&&!isMorningBurn){
+      z.sumCd=(z.sumCd===undefined?4:z.sumCd)-dt;
+      if(z.sumCd<=0&&S.zombies.length<MAX_ZOMBIES-2){
+        z.sumCd=6.5;
+        spawnSpawnling(z.x+0.25,z.y+0.12,z.maxHp*0.12,z.dmg*0.4);
+        spawnParticles(z.x,z.y,"#c4a7f5",6);
+      }
+    }
+    // матка босс
+    if(z.boss&&z.bossKind==="brood"&&!isMorningBurn){
+      z.sumCd=(z.sumCd===undefined?4:z.sumCd)-dt;
+      if(z.sumCd<=0&&S.zombies.length<MAX_ZOMBIES-3){
+        z.sumCd=5.5;
+        spawnSpawnling(z.x+0.3,z.y+0.2,z.maxHp*0.035,z.dmg*0.35);
+        spawnSpawnling(z.x-0.3,z.y-0.1,z.maxHp*0.035,z.dmg*0.35);
+        spawnParticles(z.x,z.y,"#efb6cf",8);
+      }
+    }
     // шаман лечит соседних зомби
     if(z.type==="shaman"&&!isMorningBurn){
       z.healT=(z.healT||0)+dt;
@@ -2010,14 +2469,36 @@ function tickZombies(dt){
       }
     }
 
-    const block=blockingAt(z);
+    // босс-плевун стреляет издалека
+    if(z.boss&&z.bossKind==="spitter"&&!isMorningBurn){
+      z.shootCd=(z.shootCd===undefined?1.5:z.shootCd)-dt;
+      if(z.shootCd<=0){
+        z.shootCd=2.2;
+        const st=findShootTarget(z,8,core,0)||core;
+        S.zshots.push({x:z.x,y:z.y,target:st,tx:st.tx+0.5,ty:st.ty+0.5,speed:6,dmg:z.dmg*0.75,life:3.5});
+        spawnParticles(z.x,z.y,"#c4e6b4",3);
+      }
+    }
+
+    let block;
+    if(z.type==="flyer")block=dist<0.95?core:null;
+    else if(z.type==="necro"||z.type==="shield")block=dist<1.6?findTarget(z):null;
+    else block=blockingAt(z);
     if(block){
       z.target=block;
-      z.attackCd-=dt;
+      const fastDig=z.type==="digger"&&block.type==="wall";
+      z.attackCd-=dt*(fastDig?1.7:1);
       if(z.attackCd<=0){
         z.attackCd=1.1;
-        damageBuilding(block,z.dmg);
+        damageBuilding(block,z.dmg*(fastDig?2.2:1));
         z.wobble+=1;
+        if(z.boss&&z.bossKind==="butcher"){
+          for(const o of [...S.buildings]){
+            if(o===block||o===core)continue;
+            if(Math.hypot(o.tx-block.tx,o.ty-block.ty)<=1.6)damageBuilding(o,z.dmg*0.5);
+          }
+          spawnParticles(block.tx+0.5,block.ty+0.5,"#ff8f9a",8);
+        }
       }
     } else {
       z.target=core;
@@ -2054,12 +2535,19 @@ function tickZshots(dt){
 function damageBuilding(b,dmg){
   b.flash=0.15;
   if(b.type==="core"){
+    if(S.shield>0){
+      const a=Math.min(S.shield,dmg);
+      S.shield-=a;dmg-=a;S.shieldHit=4;
+      S.shake=Math.max(S.shake,0.15);
+      if(dmg<=0.001)return;
+    }
     S.coreHP-=dmg;b.hp=S.coreHP;S.shake=0.25;
     if(S.coreHP<=0)gameOver();
     return;
   }
   b.hp-=dmg;
   if(b.hp<=0){
+    S.nightLosses=(S.nightLosses||0)+1;
     if(b.type==="trade_post"){
       removePostCaravans(b);
       if(tradePostOpen===b)closeTradePanel();
@@ -2080,7 +2568,7 @@ function tickTurrets(dt){
   for(const b of S.buildings){
     const def=BUILDINGS[b.type];
     if(!def||!def.dmg)continue;
-    b.cd-=dt;
+    b.cd=Math.max(0,b.cd-dt);
     if(b.recoil>0)b.recoil-=dt*3;
     if(b.muzzle>0)b.muzzle-=dt*5;
     if(!b.linked)continue;
@@ -2088,7 +2576,7 @@ function tickTurrets(dt){
     const ammo=ammoFor(b,def);
     if(ammo.use>0&&(S.res[ammo.res]||0)<ammo.use)continue;
     let best=null,bscore=1e18;
-    const rng=def.range*S.mods.range;
+    const rng=turretRange(b,def);
     for(const z of S.zombies){
       if(z.dead||z.hp<=0)continue;
       const d=(z.x-b.tx-0.5)*(z.x-b.tx-0.5)+(z.y-b.ty-0.5)*(z.y-b.ty-0.5);
@@ -2134,8 +2622,38 @@ function fire(b,def,target){
   let dmg=def.dmg*S.mods.dmg*lvlMul;
   if(S.mods.crit>0&&Math.random()<S.mods.crit)dmg*=(S.mods.critMul||2);
   if(target.boss)dmg*=(S.mods.bossDmg||1);
+  if(b.type==="tesla"&&S.nightEvent&&S.nightEvent.teslaMul)dmg*=S.nightEvent.teslaMul;
   const techSlow=(b.type==="tesla"||b.type==="cannon"||b.type==="mortar")?(S.mods.slow||0):0;
   const slow=Math.min(0.75,(def.slow||0)+techSlow);
+
+  if(b.type==="firewall"){
+    const rng=turretRange(b,def);
+    const burnDps=(def.burn||0)*S.mods.dmg*lvlDmg(b.lvl);
+    for(const z of S.zombies){
+      if(z.dead||z.hp<=0)continue;
+      if(Math.hypot(z.x-sx,z.y-sy)>rng)continue;
+      z.burnT=Math.max(z.burnT||0,2.8);
+      z.burnDps=Math.max(z.burnDps||0,burnDps);
+      killZombie(z,dmg);
+    }
+    S.flames.push({kind:"ring",x:sx,y:sy,rng,life:0.32,max:0.32,color:"#fb923c"});
+    playSound("boom");
+    return;
+  }
+  if(b.type==="minefield"){
+    const spl=(def.splash||1.5)*S.mods.splash;
+    let ex=sx,ey=sy;
+    if(target){ex=target.x;ey=target.y;}
+    for(const z of S.zombies){
+      if(z.dead||z.hp<=0)continue;
+      if(Math.hypot(z.x-ex,z.y-ey)<=spl)killZombie(z,dmg);
+    }
+    S.flames.push({kind:"ring",x:ex,y:ey,rng:spl,life:0.42,max:0.42,color:"#f87171"});
+    spawnParticles(ex,ey,"#fb923c",20);
+    S.shake=Math.max(S.shake,0.28);
+    playSound("boom");
+    return;
+  }
 
   if(b.type==="flame"){
     const rng=def.range*S.mods.range;
@@ -2229,14 +2747,27 @@ function tickBullets(dt){
   }
 }
 
+function zombieDmgMul(z){
+  if(!S||!z)return 1;
+  for(const o of S.zombies){
+    if(o===z||o.dead||o.hp<=0||o.type!=="shield")continue;
+    if(Math.hypot(o.x-z.x,o.y-z.y)<=2.6)return 0.75;
+  }
+  return 1;
+}
+
 function killZombie(z,dmg){
   if(z.dead)return;
+  if(dmg>0)dmg*=zombieDmgMul(z);
   z.hp-=dmg;
   if(z.hp<=0){
     z.dead=true;
     S.kills++;
-    const xp=z.boss?220+S.day*30:(z.type==="giant"?14+S.day*3:(z.type==="armored"||z.type==="shaman"||z.type==="splitter"||z.type==="spitter")?10+S.day*2:(z.type==="spawnling"?2:7+S.day*2));
+    let xp=z.boss?220+S.day*30:(z.type==="elite"?22+S.day*4:(z.type==="giant"?14+S.day*3:(z.type==="armored"||z.type==="shaman"||z.type==="splitter"||z.type==="spitter"||z.type==="shield"||z.type==="digger"||z.type==="necro")?10+S.day*2:(z.type==="flyer"?8+S.day*2:(z.type==="spawnling"?2:7+S.day*2))));
+    if(S.nightEvent&&S.nightEvent.xpMul)xp*=S.nightEvent.xpMul;
+    if(S.crisis&&S.crisis.id==="goldrush")xp*=1.2;
     addXP(xp);
+    contractProgress("kill",{n:1});
     spawnParticles(z.x,z.y,z.boss?z.c1:"#e8a7c2",z.boss?30:8);
 
     if(z.type==="exploder"){
@@ -2255,6 +2786,16 @@ function killZombie(z,dmg){
       spawnSpawnling(z.x-0.25,z.y,hp,dmg);
       spawnParticles(z.x,z.y,"#efb6cf",8);
     }
+    if(z.type==="elite"){
+      const co=6+S.day;
+      S.coins=(S.coins||0)+co;
+      S.res.crystal=(S.res.crystal||0)+2;
+      addFloater(z.x,z.y,"+"+co+" мон. · +2 кр","coins");
+    }
+    if(z.type==="flyer"){
+      spawnParticles(z.x,z.y,"#ffe0a3",10);
+    }
+    if(z.boss)contractProgress("boss",{boss:true});
 
     const bonus=z.boss?30:2;
     if(Math.random()<(z.boss?1:0.16)){
@@ -2281,7 +2822,7 @@ function spawnParticles(x,y,color,n){
   }
 }
 function addFloater(x,y,text,type){
-  const c={iron:"#d39a68",wood:"#a4d007",stone:"#a9b6c4",crystal:"#4fc3e8",coins:"#e5c05a"}[type]||"#fff";
+  const c=type==="coins"?"#e5c05a":(RES_COLOR[type]||({iron:"#d39a68",wood:"#a4d007",stone:"#a9b6c4",crystal:"#4fc3e8"}[type])||"#fff");
   S.floaters.push({x,y,text,color:c,life:1});
 }
 let hintMsg="",hintT=0;
@@ -2503,6 +3044,22 @@ function render(t){
   for(const fl of S.flames){
     const a=Math.max(0,fl.life/fl.max);
     const sx=fl.x*TILE, sy=fl.y*TILE;
+    if(fl.kind==="ring"){
+      const prog=1-a;
+      const rr=(fl.rng*TILE)*(0.25+0.75*prog);
+      const g=ctx.createRadialGradient(sx,sy,rr*0.2,sx,sy,rr);
+      g.addColorStop(0,`rgba(255,200,120,${0.28*a})`);
+      g.addColorStop(0.6,`rgba(255,120,60,${0.18*a})`);
+      g.addColorStop(1,"rgba(255,70,30,0)");
+      ctx.fillStyle=g;
+      ctx.beginPath();ctx.arc(sx,sy,rr,0,7);ctx.fill();
+      ctx.strokeStyle=fl.color||"#fb923c";
+      ctx.globalAlpha=0.85*a;
+      ctx.lineWidth=Math.max(2,TILE*0.12*a);
+      ctx.beginPath();ctx.arc(sx,sy,rr,0,7);ctx.stroke();
+      ctx.globalAlpha=1;
+      continue;
+    }
     const g=ctx.createRadialGradient(sx,sy,TILE*0.1,sx,sy,fl.rng*TILE);
     g.addColorStop(0,`rgba(255,240,170,${0.75*a})`);
     g.addColorStop(0.45,`rgba(255,150,60,${0.6*a})`);
@@ -2640,9 +3197,22 @@ function render(t){
 
   if(hintT>0){
     ctx.fillStyle=`rgba(224,112,112,${Math.min(1,hintT)})`;
-    ctx.font="bold 18px 'Segoe UI',Tahoma,sans-serif";
+    const hfs=cw<620?13:18;
+    ctx.font="bold "+hfs+"px 'Segoe UI',Tahoma,sans-serif";
     ctx.textAlign="center";
-    ctx.fillText(hintMsg,cw/2,ch*0.28);
+    const maxW=Math.max(120,cw-28);
+    const words=String(hintMsg).split(/\s+/);
+    const lines=[];let curLine="";
+    for(const w of words){
+      const test=curLine?curLine+" "+w:w;
+      if(curLine&&ctx.measureText(test).width>maxW){lines.push(curLine);curLine=w;}
+      else curLine=test;
+    }
+    if(curLine)lines.push(curLine);
+    const shown=lines.slice(0,3);
+    const lh=hfs*1.25;
+    const y0=ch*0.28-(shown.length-1)*lh/2;
+    shown.forEach((ln,i)=>ctx.fillText(ln,cw/2,y0+i*lh));
   }
 }
 
@@ -3376,6 +3946,315 @@ function drawBuildingIcon(b,cx,cy,R,t){
     drawCrystal(0,R*0.52,R*0.48,R*1.02,0.02,NODE_PAL.crystal,10);
     ctx.restore();
   }
+  else if(b.type==="uranmine"){
+    drawCrystal(-R*0.28,R*0.42,R*0.34,R*0.56,-0.14 ,URAN_PAL,9);
+    drawCrystal(R*0.3,R*0.44,R*0.32,R*0.52,0.14 ,URAN_PAL,9);
+    drawCrystal(0,R*0.52,R*0.42,R*0.86,0.02 ,URAN_PAL,12);
+    const gl=0.5+0.5*Math.sin(t*3+b.tx);
+    ctx.strokeStyle=`rgba(64,224,208,${0.3+0.4*gl})`;ctx.lineWidth=1.4;
+    ctx.beginPath();ctx.arc(0,-R*0.12,R*(0.36+0.06*gl),0,7);ctx.stroke();
+    ctx.fillStyle="#40e0d0";
+    ctx.beginPath();ctx.arc(0,-R*0.12,R*0.07,0,7);ctx.fill();
+  }
+  else if(b.type==="steel"){
+    ctx.fillStyle="#3a4a5c";
+    roundRect(-R*0.55,R*0.05,R*1.1,R*0.65,4);ctx.fill();
+    ctx.strokeStyle="#9fb3c6";ctx.lineWidth=1.6;ctx.stroke();
+    const gl=0.5+0.5*Math.sin(t*5+b.tx);
+    ctx.fillStyle=`rgba(255,${120+60*gl},50,${0.75+0.2*gl})`;
+    roundRect(-R*0.36,R*0.2,R*0.72,R*0.22,3);ctx.fill();
+    ctx.fillStyle="#c9d8e6";
+    roundRect(-R*0.56,-R*0.2,R*0.46,R*0.2,2);ctx.fill();
+    roundRect(R*0.08,-R*0.2,R*0.46,R*0.2,2);ctx.fill();
+    roundRect(-R*0.28,-R*0.44,R*0.56,R*0.2,2);ctx.fill();
+    ctx.strokeStyle="#6d8199";ctx.lineWidth=1;
+    ctx.strokeRect(-R*0.56,-R*0.2,R*0.46,R*0.2);ctx.strokeRect(R*0.08,-R*0.2,R*0.46,R*0.2);
+  }
+  else if(b.type==="concrete"){
+    ctx.save();ctx.rotate(t*0.6);
+    ctx.fillStyle="#c2b6a2";
+    ctx.beginPath();
+    for(let i=0;i<8;i++){const a=i*Math.PI/4,rr=i%2?R*0.42:R*0.58;ctx.lineTo(Math.cos(a)*rr,Math.sin(a)*rr);}
+    ctx.closePath();ctx.fill();
+    ctx.fillStyle="#8d8271";
+    ctx.beginPath();ctx.arc(0,0,R*0.2,0,7);ctx.fill();
+    ctx.restore();
+    ctx.fillStyle="#6f6658";
+    roundRect(-R*0.62,R*0.28,R*1.24,R*0.24,3);ctx.fill();
+    ctx.strokeStyle="#c2b6a2";ctx.lineWidth=1.4;ctx.stroke();
+  }
+  else if(b.type==="fuel"){
+    ctx.fillStyle="#2b2118";
+    roundRect(-R*0.42,-R*0.34,R*0.84,R*0.96,5);ctx.fill();
+    ctx.strokeStyle="#f97316";ctx.lineWidth=2;ctx.stroke();
+    ctx.fillStyle="#f97316";
+    roundRect(-R*0.12,-R*0.5,R*0.24,R*0.2,2);ctx.fill();
+    ctx.beginPath();ctx.moveTo(0,-R*0.12);
+    ctx.quadraticCurveTo(R*0.24,R*0.14,0,R*0.3);
+    ctx.quadraticCurveTo(-R*0.24,R*0.14,0,-R*0.12);ctx.fill();
+    ctx.fillStyle="#ffd7a8";
+    ctx.beginPath();ctx.arc(-R*0.06,R*0.14,R*0.05,0,7);ctx.fill();
+  }
+  else if(b.type==="cell"){
+    ctx.fillStyle="#231a33";
+    roundRect(-R*0.36,-R*0.46,R*0.72,R*1.0,5);ctx.fill();
+    ctx.strokeStyle="#c77dff";ctx.lineWidth=2;ctx.stroke();
+    ctx.fillStyle="#c77dff";
+    roundRect(-R*0.14,-R*0.58,R*0.28,R*0.14,2);ctx.fill();
+    for(let i=0;i<3;i++){
+      const gl=0.45+0.55*Math.abs(Math.sin(t*3+b.tx+i*0.7));
+      ctx.fillStyle=`rgba(199,125,255,${gl})`;
+      roundRect(-R*0.24,-R*0.3+i*R*0.26,R*0.48,R*0.16,2);ctx.fill();
+    }
+  }
+  else if(b.type==="elec"){
+    ctx.fillStyle="#132430";
+    roundRect(-R*0.5,-R*0.5,R*1.0,R*1.0,4);ctx.fill();
+    ctx.strokeStyle="#66c0f4";ctx.lineWidth=1.8;ctx.stroke();
+    for(let i=0;i<5;i++){
+      const o=-R*0.5+i*R*0.25;
+      ctx.strokeStyle="#3f86b0";ctx.lineWidth=1.5;
+      ctx.beginPath();ctx.moveTo(o,-R*0.5);ctx.lineTo(o,-R*0.7);ctx.stroke();
+      ctx.beginPath();ctx.moveTo(o,R*0.5);ctx.lineTo(o,R*0.7);ctx.stroke();
+    }
+    ctx.fillStyle="#9fdcff";
+    ctx.beginPath();
+    ctx.moveTo(R*0.08,-R*0.42);ctx.lineTo(-R*0.22,R*0.05);ctx.lineTo(-R*0.02,R*0.05);ctx.lineTo(-R*0.1,R*0.42);ctx.lineTo(R*0.24,-R*0.08);ctx.lineTo(R*0.04,-R*0.08);ctx.closePath();ctx.fill();
+  }
+  else if(b.type==="firewall"){
+    const fl=0.5+0.5*Math.sin(t*9+b.tx);
+    ctx.fillStyle="#2a1c14";
+    ctx.beginPath();ctx.arc(0,0,R*0.62,0,7);ctx.fill();
+    ctx.strokeStyle="#fb923c";ctx.lineWidth=2;ctx.stroke();
+    ctx.fillStyle="#f97316";
+    ctx.beginPath();
+    ctx.moveTo(0,-R*0.5);
+    ctx.quadraticCurveTo(R*0.38,-R*0.05,R*0.2,R*0.32);
+    ctx.quadraticCurveTo(0,R*0.46,-R*0.2,R*0.32);
+    ctx.quadraticCurveTo(-R*0.36,-R*0.05,0,-R*0.5);
+    ctx.closePath();ctx.fill();
+    ctx.fillStyle="#fde68a";
+    ctx.beginPath();
+    ctx.moveTo(0,-R*0.08*(0.6+fl));
+    ctx.quadraticCurveTo(R*0.16,R*0.18,0,R*0.34);
+    ctx.quadraticCurveTo(-R*0.16,R*0.18,0,-R*0.08*(0.6+fl));
+    ctx.closePath();ctx.fill();
+  }
+  else if(b.type==="watchtower"){
+    ctx.strokeStyle="#a98a62";ctx.lineWidth=2.4;
+    ctx.beginPath();
+    ctx.moveTo(-R*0.42,R*0.55);ctx.lineTo(-R*0.18,-R*0.1);
+    ctx.moveTo(R*0.42,R*0.55);ctx.lineTo(R*0.18,-R*0.1);
+    ctx.moveTo(-R*0.3,R*0.24);ctx.lineTo(R*0.3,R*0.24);
+    ctx.stroke();
+    ctx.fillStyle="#6d5636";
+    roundRect(-R*0.4,-R*0.36,R*0.8,R*0.3,3);ctx.fill();
+    ctx.strokeStyle="#f2c46d";ctx.lineWidth=1.6;ctx.stroke();
+    ctx.fillStyle="#ffd76a";
+    ctx.beginPath();ctx.moveTo(-R*0.46,-R*0.36);ctx.lineTo(0,-R*0.64);ctx.lineTo(R*0.46,-R*0.36);ctx.closePath();ctx.fill();
+  }
+  else if(b.type==="radar"){
+    ctx.fillStyle="#26313f";
+    roundRect(-R*0.18,R*0.16,R*0.36,R*0.42,3);ctx.fill();
+    ctx.save();ctx.translate(0,-R*0.08);ctx.rotate(-0.6);
+    ctx.fillStyle="#4b6b86";
+    ctx.beginPath();ctx.ellipse(0,0,R*0.2,R*0.44,0,0,7);ctx.fill();
+    ctx.strokeStyle="#9fc4e0";ctx.lineWidth=1.8;ctx.stroke();
+    ctx.restore();
+    for(let i=0;i<2;i++){
+      const p=((t*0.8+i*0.5+b.tx*0.1)%1);
+      ctx.strokeStyle=`rgba(102,192,244,${0.6*(1-p)})`;ctx.lineWidth=1.6;
+      ctx.beginPath();ctx.arc(R*0.06,-R*0.08,R*(0.2+p*0.5),-1.4,-0.2);ctx.stroke();
+    }
+  }
+  else if(b.type==="minefield"){
+    ctx.fillStyle="#2e2a26";
+    ctx.beginPath();ctx.arc(0,0,R*0.6,0,7);ctx.fill();
+    ctx.strokeStyle="#6b6258";ctx.lineWidth=1.6;ctx.stroke();
+    for(const [ox,oy] of [[-R*0.26,-R*0.14],[R*0.22,-R*0.22],[0,R*0.26]]){
+      ctx.fillStyle="#f87171";
+      ctx.beginPath();ctx.arc(ox,oy,R*0.16,0,7);ctx.fill();
+      ctx.strokeStyle="#fca5a5";ctx.lineWidth=1.2;
+      for(let i=0;i<6;i++){const a=i*Math.PI/3+b.tx;ctx.beginPath();ctx.moveTo(ox+Math.cos(a)*R*0.14,oy+Math.sin(a)*R*0.14);ctx.lineTo(ox+Math.cos(a)*R*0.26,oy+Math.sin(a)*R*0.26);ctx.stroke();}
+    }
+  }
+  else if(b.type==="shieldgen"){
+    const p=0.5+0.5*Math.sin(t*2+b.tx);
+    ctx.fillStyle=`rgba(56,189,248,${0.12+0.1*p})`;
+    ctx.beginPath();
+    for(let i=0;i<6;i++){const a=i*Math.PI/3;ctx.lineTo(Math.cos(a)*R*0.66,Math.sin(a)*R*0.66);}
+    ctx.closePath();ctx.fill();
+    ctx.fillStyle="#1d3348";
+    ctx.beginPath();
+    ctx.moveTo(0,-R*0.52);ctx.lineTo(R*0.42,-R*0.3);ctx.lineTo(R*0.42,R*0.1);
+    ctx.quadraticCurveTo(R*0.36,R*0.42,0,R*0.56);
+    ctx.quadraticCurveTo(-R*0.36,R*0.42,-R*0.42,R*0.1);
+    ctx.lineTo(-R*0.42,-R*0.3);ctx.closePath();ctx.fill();
+    ctx.strokeStyle="#7dd3fc";ctx.lineWidth=2;ctx.stroke();
+    ctx.fillStyle="#bae6fd";
+    ctx.beginPath();ctx.arc(0,0,R*0.13,0,7);ctx.fill();
+  }
+  else if(b.type==="bank"){
+    ctx.fillStyle="#2c3542";
+    roundRect(-R*0.6,-R*0.08,R*1.2,R*0.62,2);ctx.fill();
+    ctx.fillStyle="#e5c05a";
+    ctx.beginPath();ctx.moveTo(-R*0.66,-R*0.08);ctx.lineTo(0,-R*0.56);ctx.lineTo(R*0.66,-R*0.08);ctx.closePath();ctx.fill();
+    for(let i=0;i<4;i++){
+      const x=-R*0.42+i*R*0.28;
+      ctx.fillStyle="#d8b24c";
+      roundRect(x-R*0.07,-R*0.04,R*0.14,R*0.5,2);ctx.fill();
+    }
+    ctx.fillStyle="#e5c05a";
+    roundRect(-R*0.66,R*0.46,R*1.32,R*0.12,2);ctx.fill();
+    ctx.fillStyle="#f7e3a0";
+    ctx.font=`bold ${Math.round(R*0.32)}px sans-serif`;ctx.textAlign="center";ctx.textBaseline="middle";
+    ctx.fillText("М",0,-R*0.2);
+  }
+  else if(b.type==="exchange"){
+    ctx.fillStyle="#14222c";
+    roundRect(-R*0.56,-R*0.46,R*1.12,R*0.94,4);ctx.fill();
+    ctx.strokeStyle="#2d4d60";ctx.lineWidth=1.6;ctx.stroke();
+    const cols=[0.3,0.55,0.42,0.75,0.62];
+    for(let i=0;i<5;i++){
+      const up=i<4&&cols[i+1]>=cols[i];
+      ctx.fillStyle=up?"#5fd38a":"#e07070";
+      const bh=R*0.6*cols[i];
+      roundRect(-R*0.42+i*R*0.19,R*0.36-bh,R*0.1,bh,1.5);ctx.fill();
+    }
+  }
+  else if(b.type==="taxoffice"){
+    ctx.fillStyle="#e8e2d2";
+    roundRect(-R*0.38,-R*0.52,R*0.76,R*0.96,3);ctx.fill();
+    ctx.strokeStyle="#b9b09a";ctx.lineWidth=1.4;ctx.stroke();
+    ctx.fillStyle="#8d8674";
+    for(let i=0;i<3;i++)ctx.fillRect(-R*0.26,-R*0.36+i*R*0.16,R*0.4,R*0.05);
+    ctx.fillStyle="#c2622d";
+    ctx.font=`bold ${Math.round(R*0.46)}px sans-serif`;ctx.textAlign="center";ctx.textBaseline="middle";
+    ctx.fillText("%",0,R*0.18);
+  }
+  else if(b.type==="insurance"){
+    ctx.strokeStyle="#c9d4e0";ctx.lineWidth=2.2;ctx.lineCap="round";
+    ctx.beginPath();ctx.moveTo(0,-R*0.56);ctx.lineTo(0,R*0.42);ctx.stroke();
+    ctx.beginPath();ctx.arc(0,R*0.42,R*0.12,0,Math.PI);ctx.stroke();
+    ctx.fillStyle="#4b9fd8";
+    ctx.beginPath();ctx.arc(0,-R*0.06,R*0.6,Math.PI,0);ctx.closePath();ctx.fill();
+    ctx.fillStyle="#2d6f9e";
+    ctx.beginPath();ctx.arc(0,-R*0.06,R*0.36,Math.PI,0);ctx.closePath();ctx.fill();
+    ctx.fillStyle="#9fd3f5";
+    ctx.beginPath();ctx.arc(0,-R*0.56,R*0.07,0,7);ctx.fill();
+  }
+  else if(b.type==="comcenter"){
+    ctx.strokeStyle="#8fa9c0";ctx.lineWidth=2.4;
+    ctx.beginPath();ctx.moveTo(-R*0.3,R*0.56);ctx.lineTo(0,-R*0.2);ctx.lineTo(R*0.3,R*0.56);ctx.moveTo(-R*0.16,R*0.16);ctx.lineTo(R*0.16,R*0.16);ctx.stroke();
+    ctx.fillStyle="#e5c05a";
+    ctx.beginPath();ctx.arc(0,-R*0.24,R*0.1,0,7);ctx.fill();
+    for(let i=0;i<3;i++){
+      const p=0.5+0.5*Math.sin(t*3+b.tx-i*0.8);
+      ctx.strokeStyle=`rgba(102,192,244,${0.25+0.55*p})`;ctx.lineWidth=1.8;
+      ctx.beginPath();ctx.arc(0,-R*0.24,R*(0.24+i*0.16),-Math.PI*0.82,-Math.PI*0.18);ctx.stroke();
+    }
+  }
+  else if(b.type==="stockterm"){
+    ctx.fillStyle="#161d26";
+    roundRect(-R*0.58,-R*0.46,R*1.16,R*0.78,4);ctx.fill();
+    ctx.strokeStyle="#66c0f4";ctx.lineWidth=1.8;ctx.stroke();
+    ctx.strokeStyle="#5fd38a";ctx.lineWidth=2;
+    ctx.beginPath();
+    ctx.moveTo(-R*0.4,R*0.12);ctx.lineTo(-R*0.18,-R*0.12);ctx.lineTo(R*0.02,-R*0.02);ctx.lineTo(R*0.2,-R*0.3);ctx.lineTo(R*0.4,-R*0.22);
+    ctx.stroke();
+    ctx.fillStyle="#8fa9c0";
+    roundRect(-R*0.16,R*0.32,R*0.32,R*0.14,2);ctx.fill();
+    roundRect(-R*0.32,R*0.46,R*0.64,R*0.1,2);ctx.fill();
+  }
+  else if(b.type==="depot_trade"){
+    ctx.fillStyle="#3b465b";
+    roundRect(-R*0.6,-R*0.2,R*0.56,R*0.42,4);ctx.fill();
+    roundRect(R*0.02,-R*0.2,R*0.56,R*0.42,4);ctx.fill();
+    ctx.strokeStyle="#e5c05a";ctx.lineWidth=1.6;
+    ctx.strokeRect(-R*0.6,-R*0.2,R*0.56,R*0.42);ctx.strokeRect(R*0.02,-R*0.2,R*0.56,R*0.42);
+    ctx.fillStyle="#0c1017";
+    for(const x of [-R*0.44,-R*0.14,R*0.18,R*0.46]){ctx.beginPath();ctx.arc(x,R*0.32,R*0.1,0,7);ctx.fill();}
+    ctx.strokeStyle="rgba(160,180,205,.45)";ctx.lineWidth=1.2;
+    ctx.beginPath();ctx.moveTo(-R*0.64,R*0.32);ctx.lineTo(R*0.66,R*0.32);ctx.stroke();
+    ctx.fillStyle="#e5c05a";
+    ctx.beginPath();ctx.arc(-R*0.32,-R*0.06,R*0.08,0,7);ctx.fill();
+    ctx.beginPath();ctx.arc(R*0.3,-R*0.06,R*0.08,0,7);ctx.fill();
+  }
+  else if(b.type==="market_sq"){
+    ctx.fillStyle="#6b4a2e";
+    roundRect(-R*0.5,-R*0.12,R*1.0,R*0.62,3);ctx.fill();
+    for(let i=0;i<4;i++){
+      ctx.fillStyle=i%2?"#e8d6b0":"#c2622d";
+      ctx.beginPath();
+      ctx.moveTo(-R*0.62+i*R*0.31,-R*0.12);ctx.lineTo(-R*0.46+i*R*0.31,-R*0.52);ctx.lineTo(-R*0.15+i*R*0.31,-R*0.52);ctx.lineTo(-R*0.31+i*R*0.31,-R*0.12);ctx.closePath();ctx.fill();
+    }
+    ctx.fillStyle="#e5c05a";
+    ctx.beginPath();ctx.arc(-R*0.14,R*0.24,R*0.1,0,7);ctx.fill();
+    ctx.beginPath();ctx.arc(R*0.12,R*0.24,R*0.1,0,7);ctx.fill();
+    ctx.fillStyle="#5fd38a";
+    ctx.beginPath();ctx.arc(R*0.28,R*0.12,R*0.08,0,7);ctx.fill();
+  }
+  else if(b.type==="export_term"){
+    ctx.fillStyle="#3b6b8c";
+    roundRect(-R*0.56,R*0.1,R*0.72,R*0.38,3);ctx.fill();
+    ctx.strokeStyle="#9fc4e0";ctx.lineWidth=1.6;ctx.stroke();
+    ctx.fillStyle="#c2622d";
+    roundRect(-R*0.46,R*0.2,R*0.52,R*0.18,2);ctx.fill();
+    ctx.strokeStyle="#e5c05a";ctx.lineWidth=2.6;ctx.lineCap="round";
+    ctx.beginPath();ctx.moveTo(R*0.3,R*0.56);ctx.lineTo(R*0.3,-R*0.42);ctx.lineTo(-R*0.1,-R*0.42);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(-R*0.1,-R*0.56);ctx.lineTo(-R*0.1,-R*0.28);ctx.stroke();
+    ctx.fillStyle="#e5c05a";ctx.beginPath();ctx.arc(R*0.3,-R*0.42,R*0.06,0,7);ctx.fill();
+  }
+  else if(b.type==="auction"){
+    ctx.save();ctx.rotate(-0.5+Math.sin(t*1.5+b.tx)*0.04);
+    ctx.fillStyle="#9a7b4f";
+    roundRect(-R*0.1,-R*0.5,R*0.2,R*0.5,3);ctx.fill();
+    ctx.fillStyle="#e5c05a";
+    ctx.save();ctx.translate(0,-R*0.52);ctx.rotate(Math.PI/4);
+    roundRect(-R*0.3,-R*0.17,R*0.6,R*0.34,4);ctx.fill();
+    ctx.fillStyle="#b08a36";
+    roundRect(-R*0.3,-R*0.17,R*0.14,R*0.34,3);ctx.fill();
+    ctx.restore();ctx.restore();
+    ctx.fillStyle="#5a4630";
+    roundRect(-R*0.44,R*0.36,R*0.88,R*0.14,3);ctx.fill();
+    roundRect(-R*0.14,R*0.08,R*0.28,R*0.3,2);ctx.fill();
+  }
+  else if(b.type==="blackmarket"){
+    ctx.fillStyle="#1a1622";
+    ctx.beginPath();ctx.arc(0,-R*0.02,R*0.5,Math.PI,0);ctx.lineTo(R*0.44,R*0.46);ctx.lineTo(-R*0.44,R*0.46);ctx.closePath();ctx.fill();
+    ctx.strokeStyle="#8b5cf6";ctx.lineWidth=1.8;ctx.stroke();
+    ctx.fillStyle="#0b0912";
+    roundRect(-R*0.34,-R*0.08,R*0.68,R*0.28,4);ctx.fill();
+    const eye=0.5+0.5*Math.sin(t*2.5+b.tx);
+    ctx.fillStyle=`rgba(192,132,252,${0.55+0.45*eye})`;
+    ctx.beginPath();ctx.ellipse(-R*0.16,-R*0.0+R*0.06,R*0.09,R*0.06,0,0,7);ctx.fill();
+    ctx.beginPath();ctx.ellipse(R*0.16,-R*0.0+R*0.06,R*0.09,R*0.06,0,0,7);ctx.fill();
+  }
+  else if(b.type==="port"){
+    ctx.fillStyle="#1f4d6e";
+    roundRect(-R*0.6,R*0.2,R*1.2,R*0.36,4);ctx.fill();
+    ctx.strokeStyle="#66c0f4";ctx.lineWidth=1.6;ctx.stroke();
+    ctx.strokeStyle="#c9d8e6";ctx.lineWidth=2.6;ctx.lineCap="round";
+    ctx.beginPath();ctx.moveTo(0,-R*0.5);ctx.lineTo(0,R*0.3);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(-R*0.26,-R*0.34);ctx.lineTo(R*0.26,-R*0.34);ctx.stroke();
+    ctx.beginPath();ctx.arc(0,R*0.06,R*0.34,0.15,Math.PI-0.15);ctx.stroke();
+    ctx.fillStyle="#e5c05a";ctx.beginPath();ctx.arc(0,-R*0.52,R*0.08,0,7);ctx.fill();
+  }
+  else if(b.type==="reactor"){
+    const p=0.5+0.5*Math.sin(t*3+b.tx);
+    ctx.fillStyle="#10262c";
+    ctx.beginPath();ctx.arc(0,0,R*0.62,0,7);ctx.fill();
+    ctx.strokeStyle="#40e0d0";ctx.lineWidth=2.2;ctx.stroke();
+    for(let i=0;i<3;i++){
+      const a=t*1.5+i*Math.PI*2/3;
+      ctx.strokeStyle=`rgba(64,224,208,${0.55+0.35*p})`;ctx.lineWidth=1.8;
+      ctx.beginPath();ctx.ellipse(0,0,R*0.44,R*0.18,a,0,7);ctx.stroke();
+    }
+    ctx.fillStyle=`rgba(160,255,245,${0.7+0.3*p})`;
+    ctx.shadowColor="#40e0d0";ctx.shadowBlur=10;
+    ctx.beginPath();ctx.arc(0,0,R*0.14,0,7);ctx.fill();
+    ctx.shadowBlur=0;
+  }
   ctx.restore();
 }
 
@@ -3411,6 +4290,16 @@ function drawZombie(z,t){
     ctx.strokeStyle=`rgba(120,220,160,${0.35+0.4*glow})`;
     ctx.lineWidth=Math.max(1.6,r*0.08);
     ctx.beginPath();ctx.arc(bx,by,rr,0,7);ctx.stroke();
+  }else if(type==="shield"){
+    const glow=0.5+0.5*Math.sin(t*3+z.wobble);
+    const rr=TILE*2.6;
+    ctx.fillStyle=`rgba(120,180,255,${0.05+0.04*glow})`;
+    ctx.beginPath();ctx.arc(bx,by,rr,0,7);ctx.fill();
+    ctx.strokeStyle=`rgba(150,200,255,${0.22+0.2*glow})`;
+    ctx.lineWidth=Math.max(1.6,r*0.07);
+    ctx.setLineDash([r*0.3,r*0.22]);
+    ctx.beginPath();ctx.arc(bx,by,rr,0,7);ctx.stroke();
+    ctx.setLineDash([]);
   }else if(boss){
     const glow=0.5+0.5*Math.sin(t*4+z.wobble);
     const rr=r*(1.22+0.08*glow);
@@ -3438,6 +4327,23 @@ function drawZombie(z,t){
     ctx.strokeStyle="rgba(12,16,28,.45)";ctx.lineWidth=Math.max(1,r*0.05);ctx.stroke();
   }
 
+  // крылья летуна
+  if(type==="flyer"){
+    const flap=Math.sin(t*22+z.wobble)*0.5;
+    for(const s of [-1,1]){
+      ctx.save();
+      ctx.translate(bx+s*rx*0.7,by-ry*0.2);
+      ctx.rotate(s*(-0.35+flap*0.6));
+      ctx.fillStyle="rgba(255,236,190,.55)";
+      ctx.beginPath();
+      ctx.moveTo(0,0);
+      ctx.quadraticCurveTo(s*r*1.0,-r*0.85,s*r*1.35,-r*0.05);
+      ctx.quadraticCurveTo(s*r*0.9,r*0.28,0,r*0.18);
+      ctx.closePath();ctx.fill();
+      ctx.strokeStyle="rgba(192,138,58,.65)";ctx.lineWidth=Math.max(1,r*0.045);ctx.stroke();
+      ctx.restore();
+    }
+  }
   // тело-блоб
   const g=ctx.createRadialGradient(bx-rx*0.35,by-ry*0.42,r*0.08,bx,by,rx*1.12);
   g.addColorStop(0,light);
@@ -3500,6 +4406,39 @@ function drawZombie(z,t){
     ctx.shadowBlur=0;
     ctx.strokeStyle="#8a5a2a";ctx.lineWidth=Math.max(1.4,r*0.055);
     ctx.beginPath();ctx.moveTo(bx+rx*0.02,by-ry*0.98);ctx.quadraticCurveTo(bx+rx*0.16,by-ry*1.12,bx+rx*0.06,by-ry*1.2);ctx.stroke();
+  }
+
+  // детали новых типов
+  if(type==="digger"){
+    ctx.fillStyle="#e6b84a";
+    ctx.beginPath();ctx.ellipse(bx,by-ry*0.52,rx*0.72,ry*0.46,0,Math.PI,0);ctx.closePath();ctx.fill();
+    ctx.strokeStyle="#8a6520";ctx.lineWidth=Math.max(1.2,r*0.05);ctx.stroke();
+    ctx.fillStyle="#fff3b0";ctx.shadowColor="#ffe066";ctx.shadowBlur=9;
+    ctx.beginPath();ctx.arc(bx,by-ry*0.78,r*0.11,0,7);ctx.fill();ctx.shadowBlur=0;
+  }else if(type==="shield"){
+    ctx.fillStyle="rgba(150,200,255,.3)";
+    ctx.beginPath();
+    for(let i=0;i<6;i++){const a=i*Math.PI/3+0.25;ctx.lineTo(bx+Math.cos(a)*rx*1.02,by+Math.sin(a)*ry*1.02);}
+    ctx.closePath();ctx.fill();
+    ctx.strokeStyle="rgba(200,228,255,.7)";ctx.lineWidth=Math.max(1.2,r*0.05);ctx.stroke();
+  }else if(type==="necro"){
+    ctx.fillStyle="#3d2c66";
+    ctx.beginPath();ctx.arc(bx,by-ry*0.36,rx*0.82,Math.PI*0.95,Math.PI*2.05);ctx.closePath();ctx.fill();
+    ctx.strokeStyle="#8a6ad6";ctx.lineWidth=Math.max(1.2,r*0.05);ctx.stroke();
+    const pp=0.5+0.5*Math.sin(t*5+z.wobble);
+    ctx.fillStyle=`rgba(190,150,255,${0.5+0.5*pp})`;
+    ctx.beginPath();ctx.arc(bx,by-ry*0.88,r*0.1,0,7);ctx.fill();
+  }else if(type==="elite"){
+    ctx.strokeStyle="#fff1b8";ctx.lineWidth=Math.max(1.6,r*0.07);
+    ctx.beginPath();ctx.ellipse(bx,by,rx*0.82,ry*0.82,0,Math.PI*0.15,Math.PI*0.85);ctx.stroke();
+    for(const s of [-1,1]){
+      ctx.fillStyle="#f3c552";
+      ctx.beginPath();ctx.ellipse(bx+s*rx*0.62,by-ry*0.26,r*0.16,r*0.11,s*0.5,0,7);ctx.fill();
+      ctx.strokeStyle="#9a6b18";ctx.lineWidth=Math.max(1,r*0.04);ctx.stroke();
+    }
+  }else if(type==="flyer"){
+    ctx.fillStyle="rgba(255,255,255,.4)";
+    ctx.beginPath();ctx.ellipse(bx,by+ry*0.62,rx*0.36,ry*0.14,0,0,7);ctx.fill();
   }
 
   // направление взгляда
@@ -3577,8 +4516,8 @@ function drawZombie(z,t){
   // корона босса
   if(boss){
     const cy=by-ry*0.94;
-    const crownCol=z.bossKind==="king"?"#f7c948":z.bossKind==="warlord"?"#ffb07a":"#ffd166";
-    const crownEdge=z.bossKind==="king"?"#7a5209":z.bossKind==="warlord"?"#7a3a14":"#8a5a12";
+    const crownCol=z.bossKind==="king"?"#f7c948":z.bossKind==="warlord"?"#ffb07a":z.bossKind==="butcher"?"#ff8a8a":z.bossKind==="spitter"?"#b7e39a":z.bossKind==="brood"?"#f2b6d2":z.bossKind==="goliath"?"#cdb08a":"#ffd166";
+    const crownEdge=z.bossKind==="king"?"#7a5209":z.bossKind==="warlord"?"#7a3a14":z.bossKind==="spitter"?"#4d7a3d":z.bossKind==="brood"?"#8a4a6a":"#8a5a12";
     ctx.fillStyle=crownCol;
     ctx.beginPath();
     ctx.moveTo(bx-r*0.5,cy);
@@ -3655,15 +4594,8 @@ function drawMinimap(cw,ch){
 }
 
 /* HUD */
-const uiWood=document.getElementById("ui-wood"),
-      uiStone=document.getElementById("ui-stone"),
-      uiIron=document.getElementById("ui-iron"),
-      uiCrystal=document.getElementById("ui-crystal"),
-      uiRateWood=document.getElementById("ui-rate-wood"),
-      uiRateStone=document.getElementById("ui-rate-stone"),
-      uiRateIron=document.getElementById("ui-rate-iron"),
-      uiRateCrystal=document.getElementById("ui-rate-crystal"),
-      uiPassive=document.getElementById("ui-passive"),
+const uiPassive=document.getElementById("ui-passive"),
+      uiEvent=document.getElementById("event-info"),
       uiCoins=document.getElementById("ui-coins"),
       uiPhase=document.getElementById("phase"),
       uiTimer=document.getElementById("timer"),
@@ -3679,38 +4611,117 @@ const uiWood=document.getElementById("ui-wood"),
 const lastState={};
 let lastHudUpdate=0;
 
+function droughtMul(){return S&&S.crisis&&S.crisis.id==="drought"?0.5:1;}
+function dustMul(){return S&&S.nightEvent&&S.nightEvent.id==="dust"?0.7:1;}
+function priceEventMul(k){return S&&S.marketEvent&&S.marketEvent.res===k?S.marketEvent.mul:1;}
+function crisisPriceMul(){return S&&S.crisis&&S.crisis.priceMul?S.crisis.priceMul:1;}
+function feeRate(){
+  let f=0.15;
+  if(hasActive("exchange"))f=0.08;
+  if(S&&S.tech&&S.tech.taxcut)f=Math.max(0.04,f-0.02);
+  return f;
+}
+function sellBuildingBonus(){
+  let b=1;
+  if(hasActive("taxoffice"))b+=0.05;
+  if(hasActive("comcenter"))b+=0.10;
+  return b;
+}
+function sellPrice(k,route){
+  if(!S)return 1;
+  const p=S.market[k]||BASE_PRICE[k]||1;
+  const repBonus=1+Math.min(100,S.rep||0)*0.0015;
+  let price=p*sellBuildingBonus()*repBonus*(1-feeRate())*(S.mods.sell||1)*priceEventMul(k)*crisisPriceMul();
+  if(route)price*=route.mult;
+  return Math.max(0.5,price);
+}
+function buyPrice(k){
+  if(!S)return 1;
+  const p=S.market[k]||BASE_PRICE[k]||1;
+  return Math.max(1,p*1.20*(S.mods.buy||1)*priceEventMul(k));
+}
+// Ежедневный налог: базовая ставка растёт с днём, «Таможня» −25%, «Налоговая» −30%.
+function taxAmount(){
+  if(!S)return 0;
+  const base=8+Math.max(0,S.day-1)*2;
+  return Math.max(0,Math.round(base*(S.mods.tax||1)*(hasActive("taxoffice")?0.7:1)));
+}
 function calcRates(){
-  const out={wood:0,stone:0,iron:0,crystal:0};
+  const out={};for(const k of RES_LIST)out[k]=0;
   if(!S)return out;
   const pm=passiveMul();
-  out.wood+=PASSIVE_RATE.wood*pm;
+  out.wood+=PASSIVE_RATE.wood*pm*droughtMul();
   out.stone+=PASSIVE_RATE.stone*pm;
+  const dust=dustMul();
   for(const b of S.buildings){
     const def=BUILDINGS[b.type];
-    if(!def||!def.supply||!b.linked)continue;
-    const rr=def.rate*S.mods.rate*lvlOut(b.lvl)*S.resMul*productionBoost(b);
-    out[def.supply]+=rr;
+    if(!def||!b.linked)continue;
+    if(def.supply){
+      let rr=def.rate*S.mods.rate*lvlOut(b.lvl)*S.resMul*productionBoost(b);
+      if(def.supply!=="stone")rr*=dust;
+      if(def.supply==="wood")rr*=droughtMul();
+      out[def.supply]+=rr;
+    }
+    if(def.conv){
+      const lv=lvlOut(b.lvl)*(S.mods.proc||1);
+      const rr=def.conv.rate*lv;
+      out[def.conv.out]+=rr;
+      for(const k in def.conv.in)out[k]-=def.conv.in[k]*lv;
+    }
+    if(b.type==="mint"){
+      const lvlMul=1+0.08*(b.lvl-1);
+      out.iron-=def.inputIron*lvlMul;
+    }
   }
   return out;
 }
 
 function calcRate(){
   const r=calcRates();
-  return r.wood+r.stone+r.iron+r.crystal;
+  let sum=0;for(const k of RES_LIST)sum+=r[k]||0;
+  return sum;
+}
+
+/* HUD-чипы ресурсов генерируются из RES_LIST */
+const uiResVal={}, uiResRate={};
+function initResChips(){
+  const box=document.getElementById("res-chips");
+  if(!box)return;
+  box.innerHTML="";
+  for(const k of RES_LIST){
+    const el=document.createElement("div");
+    el.className="res-chip r-"+k;
+    el.style.setProperty("--rc",RES_COLOR[k]||"#c7d5e0");
+    el.title=RES_NAME[k]+" — "+RES_DESC[k];
+    el.innerHTML=`<span class="res-ico">${SVG[k]||""}</span><div class="res-info"><span class="res-name">${RES_NAME[k].toUpperCase()}</span><div class="res-val"><b>0</b><span class="res-delta">+0/с</span></div></div>`;
+    const valEl=el.querySelector(".res-val b"), rateEl=el.querySelector(".res-delta");
+    uiResVal[k]=valEl; uiResRate[k]=rateEl;
+    el.onclick=(ev)=>{
+      ev.stopPropagation();
+      if(!S)return;
+      const r=calcRates()[k]||0;
+      const pr=Math.round(sellPrice(k,null)*10)/10;
+      const elem=el.getBoundingClientRect();
+      showTooltip(`<div class="tt-title">${RES_NAME[k]}<span class="tt-lvl">${Math.floor(S.res[k]||0)} шт</span></div><div class="tt-row"><span>Баланс</span><span>${r>=0?"+":""}${r.toFixed(2)}/с</span></div><div class="tt-row"><span>Цена рынка</span><span>${pr.toFixed(1)} мон./шт</span></div><div class="tt-desc">${RES_DESC[k]}</div>`, elem.left, elem.bottom+4);
+    };
+    box.appendChild(el);
+  }
 }
 
 function updateHUD(force){
   if(!S)return;
   const rates=calcRates();
-  uiWood.textContent=Math.floor(S.res.wood);
-  uiStone.textContent=Math.floor(S.res.stone);
-  uiIron.textContent=Math.floor(S.res.iron);
-  uiCrystal.textContent=Math.floor(S.res.crystal);
-  const setDelta=(el,v)=>{el.textContent="+"+v.toFixed(1)+"/с";el.classList.toggle("zero",v<0.05)};
-  setDelta(uiRateWood,rates.wood);
-  setDelta(uiRateStone,rates.stone);
-  setDelta(uiRateIron,rates.iron);
-  setDelta(uiRateCrystal,rates.crystal);
+  for(const k of RES_LIST){
+    const vEl=uiResVal[k], rEl=uiResRate[k];
+    if(vEl)vEl.textContent=Math.floor(S.res[k]||0);
+    if(rEl){
+      const v=rates[k]||0;
+      const a=Math.abs(v);
+      rEl.textContent=(v>0.004?"+":v<-0.004?"−":"")+(a<0.05&&a>0?v.toFixed(2):a.toFixed(1))+"/с";
+      rEl.classList.toggle("zero",a<0.045);
+      rEl.classList.toggle("neg",v<-0.045);
+    }
+  }
   const pm=passiveMul();
   uiPassive.textContent="+"+(PASSIVE_RATE.wood*pm).toFixed(1)+" дер · +"+(PASSIVE_RATE.stone*pm).toFixed(1)+" кам/с";
   uiCoins.textContent=Math.floor(S.coins||0);
@@ -3727,6 +4738,7 @@ function updateHUD(force){
     uiTimer.textContent="—";
     uiWave.textContent=isTouch?"Тапни по карте, затем нажми кнопку":"Кликни по карте, чтобы поставить ядро";
     uiBossInfo.textContent="";
+    if(uiEvent)uiEvent.textContent="";
     uiHp.style.width="100%";
     uiHpText.textContent=`${S.coreMax} / ${S.coreMax}`;
     const panel=document.getElementById("panel");
@@ -3750,6 +4762,28 @@ function updateHUD(force){
       uiBossInfo.textContent=leftBosses>1?`БОССОВ: ${leftBosses} — ночь не кончится, пока они живы`:"НОЧЬ С БОССОМ — не кончится, пока он жив";
     }else{
       uiBossInfo.textContent="";
+    }
+    const shb=document.getElementById("shbar");
+    if(shb){
+      shb.classList.toggle("hide",!(S.shieldMax>0));
+      if(S.shieldMax>0){
+        const sf=document.getElementById("shfill");
+        if(sf)sf.style.width=(Math.max(0,Math.min(1,S.shield/S.shieldMax))*100).toFixed(1)+"%";
+      }
+    }
+    if(uiEvent){
+      let evTxt="",warn=false;
+      if(S.crisis){
+        evTxt=`КРИЗИС: ${S.crisis.name} — ${S.crisis.desc} · ${Math.ceil(S.crisis.t)} с`;warn=true;
+      }else if(S.nightEvent&&S.phase==="night"&&S.nightEvent.id!=="silence"){
+        evTxt=`НОЧЬ: ${S.nightEvent.name} — ${S.nightEvent.desc}`;
+      }else if(S.nightEvent&&S.phase==="night"&&S.nightEvent.id==="silence"&&S.silenceT>0){
+        evTxt=`НОЧЬ: ${S.nightEvent.name} — зомби не выходят ${Math.ceil(S.silenceT)} с`;
+      }else if(S.marketEvent&&S.marketEvent.days>0){
+        evTxt=`РЫНОК: ${RES_NAME[S.marketEvent.res]} ×${S.marketEvent.mul} · ${S.marketEvent.days} дн.`;
+      }
+      uiEvent.textContent=evTxt;
+      uiEvent.classList.toggle("warn",warn);
     }
   }
 
@@ -3796,23 +4830,180 @@ const TRIP_OFF_SHARE=0.16;  // доля рейса, когда вагонетк�
 let tradePostOpen=null, tradeTab="sell", tradeSelRes="wood", tradeSelQty=10, tradeHover=false, lastTradeRefresh=0;
 const tradeEl=document.getElementById("trade");
 
+
+/* ============ Контракты ============ */
+const CONTRACT_RES=["wood","stone","iron","steel","concrete"];
+function generateContract(){
+  const d=S.day;
+  const types=["deliver","kill","nop_loss","boss"];
+  let type;
+  if(d<4)type=Math.random()<0.6?"deliver":"kill";
+  else type=types[Math.floor(Math.random()*types.length)];
+  const reward=Math.round((40+10*d)*(0.85+Math.random()*0.3));
+  const c={id:++S.contractSeq,type,reward,rep:2,days:5,done:false,progress:0,target:1,res:null,title:""};
+  if(type==="deliver"){
+    c.res=CONTRACT_RES[Math.floor(Math.random()*CONTRACT_RES.length)];
+    c.target=Math.max(15,Math.round(20+5*d));
+    c.title="Поставка: "+c.target+" "+RES_LABEL[c.res];
+  }else if(type==="kill"){
+    c.target=20+5*d;
+    c.title="Зачистка: "+c.target+" зомби";
+  }else if(type==="nop_loss"){
+    c.target=1;
+    c.title="Пережить ночь без потерь";
+    c.reward=Math.round(c.reward*1.3);
+  }else{
+    c.target=1;
+    c.title="Убить босса";
+    c.reward=Math.round(c.reward*1.8);
+  }
+  S.contracts.push(c);
+}
+function contractProgress(type,data){
+  if(!S||!S.tech||!S.tech.contracts)return;
+  for(const c of S.contracts){
+    if(c.type!==type||c.done)continue;
+    if(type==="deliver"&&c.res===data.res)c.progress+=data.qty;
+    else if(type==="kill")c.progress+=data.n||0;
+    else if(type==="nop_loss"&&!data.loss)c.progress=1;
+    else if(type==="boss"&&data.boss)c.progress=1;
+  }
+}
+function completeContract(c){
+  if(c.done)return;
+  c.done=true;
+  S.coins=(S.coins||0)+c.reward;
+  S.rep=Math.min(100,(S.rep||50)+c.rep);
+  if(S.stats)S.stats.contracts++;
+  const core=getCore();
+  const bx=core?core.tx+0.5:MAP_W/2, by=core?core.ty-0.5:MAP_H/2;
+  addFloater(bx,by,"+"+c.reward+" мон. (контракт)","coins");
+  flash("Контракт выполнен: "+c.title+" · +"+c.reward+" мон. · +"+c.rep+" репутации");
+}
+function checkContracts(mode){
+  if(!S||!S.tech||!S.tech.contracts)return;
+  if(mode==="night"){
+    contractProgress("nop_loss",{loss:(S.nightLosses||0)>0});
+  }
+  for(const c of S.contracts){
+    if(c.done)continue;
+    if(c.type==="nop_loss"){
+      if(mode==="night"&&c.progress>=1)completeContract(c);
+    }else if(c.progress>=c.target)completeContract(c);
+  }
+  for(let i=S.contracts.length-1;i>=0;i--)if(S.contracts[i].done)S.contracts.splice(i,1);
+  while(S.contracts.length<3)generateContract();
+}
+
+/* ============ Мгновенные операции экономики ============ */
+function repAdd(v){
+  S.rep=Math.max(0,Math.min(100,(S.rep||50)+v));
+}
+function exchangeTrade(k,qty,side){
+  if(!S||!hasActive("exchange")){flash("Нужна Биржа (вкладка ЭКОНОМИКА)");return false;}
+  if(qty<=0)return false;
+  if(side==="sell"){
+    if((S.res[k]||0)<qty){flash("Не хватает "+RES_LABEL[k]);return false;}
+    const gain=Math.max(1,Math.round(qty*sellPrice(k,null)));
+    S.res[k]-=qty;
+    S.coins=(S.coins||0)+gain;
+    S.pressure[k]=(S.pressure[k]||0)+qty*0.006;
+    if(S.stats){S.stats.sold+=qty;S.stats.trades++;S.stats.earned+=gain;}
+    contractProgress("deliver",{res:k,qty});
+    addFloater((getCore()?getCore().tx+0.5:0),(getCore()?getCore().ty-0.4:0),"+"+gain+" мон.","coins");
+    flash("Биржа: продано "+qty+" "+RES_LABEL[k]+" за "+gain+" мон.");
+  }else{
+    const cost=Math.max(1,Math.round(qty*buyPrice(k)));
+    if((S.coins||0)<cost){flash("Не хватает монет");return false;}
+    S.coins-=cost;
+    S.res[k]=(S.res[k]||0)+qty;
+    if(S.stats)S.stats.bought+=qty;
+    flash("Биржа: куплено "+qty+" "+RES_LABEL[k]+" за "+cost+" мон.");
+  }
+  refreshEcon();
+  updateHUD(true);
+  return true;
+}
+function takeLoan(amt){
+  if(!hasActive("bank")){flash("Нужен Банк");return false;}
+  if((S.loan||0)+amt>500){flash("Лимит кредита — 500 монет");return false;}
+  S.loan=(S.loan||0)+amt;
+  S.coins=(S.coins||0)+amt;
+  S.loanDays=0;
+  flash("Кредит выдан: "+amt+" мон. под 4% в день");
+  refreshEcon();updateHUD(true);
+  return true;
+}
+function repayLoan(){
+  if(!S.loan)return false;
+  const pay=Math.min(S.coins||0,S.loan);
+  if(pay<=0){flash("Нечем платить");return false;}
+  S.coins-=pay;S.loan-=pay;
+  if(S.loan<=1){S.loan=0;S.loanDays=0;flash("Кредит погашен");}
+  else flash("Погашено "+pay+" мон. · остаток "+Math.ceil(S.loan));
+  refreshEcon();updateHUD(true);
+  return true;
+}
+function buyBond(){
+  if(!hasActive("bank")){flash("Нужен Банк");return false;}
+  if((S.coins||0)<100){flash("Нужно 100 монет");return false;}
+  S.coins-=100;
+  S.bonds.push({days:5,payout:135});
+  flash("Облигация куплена: 100 → 135 монет через 5 дней");
+  refreshEcon();updateHUD(true);
+  return true;
+}
+function fundMove(amt){
+  if(!hasActive("stockterm")){flash("Нужен Фондовый терминал");return false;}
+  if(amt>0){
+    amt=Math.min(amt,Math.floor(S.coins||0));
+    if(amt<=0){flash("Не хватает монет");return false;}
+    S.coins-=amt;S.fund=(S.fund||0)+amt;
+  }else{
+    const w=Math.min(-amt,S.fund||0);
+    if(w<=0){flash("Фонд пуст");return false;}
+    S.fund-=w;S.coins=(S.coins||0)+w;
+  }
+  refreshEcon();updateHUD(true);
+  return true;
+}
+function buyAuction(){
+  const a=S.auction;
+  if(!a){flash("Лота нет");return false;}
+  if((S.coins||0)<a.price){flash("Не хватает монет");return false;}
+  S.coins-=a.price;
+  S.res[a.res]=(S.res[a.res]||0)+a.qty;
+  S.pressure[a.res]=(S.pressure[a.res]||0)+a.qty*0.005;
+  S.auction=null;
+  flash("Аукцион: куплено "+a.qty+" "+RES_LABEL[a.res]+" за "+a.price+" мон.");
+  refreshEcon();updateHUD(true);
+  return true;
+}
+
 function tradePrices(k){
-  const sell=Math.max(1,Math.round(TRADE_SELL[k]*(S.mods.sell||1)));
-  const buy=Math.max(2,Math.round(TRADE_BUY[k]*(S.mods.buy||1)));
+  const sell=Math.max(1,Math.round(sellPrice(k,null)));
+  const buy=Math.max(2,Math.round(buyPrice(k)));
   return {sell,buy};
 }
+function getRoute(id){return TRADE_ROUTES.find(r=>r.id===id)||TRADE_ROUTES[0];}
+function routeAvailable(r){return !r.need||hasActive(r.need);}
+function routeFor(b){let r=getRoute(b.route||"near");if(!routeAvailable(r))r=TRADE_ROUTES[0];return r;}
+function sellSlots(){return hasActive("depot_trade")?2:1;}
 function postStats(b){
   const lvl=b.lvl||1;
-  const speed=(S.mods.tradeSpeed||1)*(1+0.08*(lvl-1));
+  const speed=(S.mods.tradeSpeed||1)*(1+0.08*(lvl-1))*(hasActive("depot_trade")?1.3:1);
   const cap=(S.mods.batch||1)*(1+0.22*(lvl-1));
   const cd=Math.max(2,8/speed);
-  return {speed,cap,cd};
+  return {speed,cap,cd,slots:sellSlots()};
 }
 function postQty(b,baseQty){return Math.max(1,Math.round(baseQty*postStats(b).cap));}
-function tripDuration(b,qty,kind){
+function tripDuration(b,qty,kind,route){
   const st=postStats(b);
   const load=Math.pow(Math.max(1,qty)/10,TRIP_LOAD_EXP);
-  return Math.max(6,TRIP_BASE*load/st.speed*(kind==="buy"?0.9:1));
+  let dur=Math.max(6,TRIP_BASE*load/st.speed*(kind==="buy"?0.9:1));
+  if(route)dur*=route.timeMul||1;
+  if(S&&S.crisis&&S.crisis.id==="collapse")dur*=1.4;
+  return dur;
 }
 function tripPhase(c){
   const leg=c.full*(1-TRIP_OFF_SHARE)/2, off=c.full*TRIP_OFF_SHARE;
@@ -3837,21 +5028,26 @@ function postRoute(b){
   if(dy>0.001)edge=Math.min(edge,(MAP_H-py)/dy);
   if(dy<-0.001)edge=Math.min(edge,(0-py)/dy);
   const edgeDist=Math.max(1,edge===999?10:edge);
-  const dist=edgeDist+2.5; // вагонетка уходит за край карты
+  const dist=edgeDist+2.5;
   return {sx:px,sy:py,ex:px+dx*dist,ey:py+dy*dist,mx:px+dx*edgeDist,my:py+dy*edgeDist,dist,dx,dy};
 }
-function dispatchCaravan(b,res,qty,kind){
+function freeSellSlot(b){
+  if(!b.caravan)return "caravan";
+  if(sellSlots()>1&&!b.caravan2)return "caravan2";
+  return null;
+}
+function dispatchCaravan(b,res,qty,kind,routeId){
   if(!S||!b||b.type!=="trade_post")return false;
   if(!b.linked){flash("Пост не связан с ядром — построй роутер рядом");return false;}
-  if(!TRADE_SELL[res])return false;
+  if(!RES_LIST.includes(res))return false;
   const route=postRoute(b);
   if(kind==="buy"){
     if(b.buyCaravan){flash("Доставка уже в пути");return false;}
-    const cost=Math.max(1,Math.round(qty*tradePrices(res).buy));
+    const cost=Math.max(1,Math.round(qty*buyPrice(res)));
     if((S.coins||0)<cost){flash("Не хватает монет");return false;}
     S.coins-=cost;
-    const dur=tripDuration(b,qty,"buy");
-    const c={kind:"buy",post:b,res,qty,gain:0,phase:"out",elapsed:0,full:dur,dur,cd:0,
+    const dur=tripDuration(b,qty,"buy",null);
+    const c={kind:"buy",post:b,res,qty,gain:0,phase:"out",elapsed:0,full:dur,dur,cd:0,slot:"buyCaravan",route:null,risk:0,
       sx:route.sx,sy:route.sy,ex:route.ex,ey:route.ey,mx:route.mx,my:route.my,dx:route.dx,dy:route.dy,
       x:route.sx,y:route.sy,alpha:1};
     S.caravans.push(c);
@@ -3859,30 +5055,44 @@ function dispatchCaravan(b,res,qty,kind){
     spawnParticles(b.tx+0.5,b.ty+0.5,"#e5c05a",6);
     return true;
   }
-  if(b.caravan){flash("Вагонетка уже в пути");return false;}
+  const slot=freeSellSlot(b);
+  if(!slot){flash("Вагонетка уже в пути");return false;}
   if(b.cd>0){flash("Пост перезаряжается: "+Math.ceil(b.cd)+" с");return false;}
+  const rt=routeId?getRoute(routeId):routeFor(b);
+  if(!routeAvailable(rt)){flash("Маршрут недоступен — построй нужное здание");return false;}
+  if(qty<(rt.minQty||1)){flash("Для маршрута «"+rt.name+"» нужно от "+rt.minQty+" ед.");return false;}
   if((S.res[res]||0)<qty){flash("Не хватает ресурса для рейса");return false;}
   S.res[res]-=qty;
-  const gain=Math.max(1,Math.round(qty*tradePrices(res).sell));
-  const dur=tripDuration(b,qty,"sell");
-  const c={kind:"sell",post:b,res,qty,gain,phase:"out",elapsed:0,full:dur,dur,cd:0,
+  const gain=Math.max(1,Math.round(qty*sellPrice(res,rt)));
+  const baseValue=qty*(S.market[res]||BASE_PRICE[res]||1);
+  let insFee=0,insured=false;
+  if(rt.risk>0&&hasActive("insurance")){
+    const fee=Math.round(baseValue*0.05);
+    if((S.coins||0)>=fee){S.coins-=fee;insFee=fee;insured=true;}
+  }
+  const dur=tripDuration(b,qty,"sell",rt);
+  const c={kind:"sell",post:b,res,qty,gain,baseValue,route:rt.id,risk:rt.risk||0,fine:rt.fine||0,insured,insFee,phase:"out",elapsed:0,full:dur,dur,cd:0,slot,
     sx:route.sx,sy:route.sy,ex:route.ex,ey:route.ey,mx:route.mx,my:route.my,dx:route.dx,dy:route.dy,
     x:route.sx,y:route.sy,alpha:1};
   S.caravans.push(c);
-  b.caravan=c;
+  b[slot]=c;
   spawnParticles(b.tx+0.5,b.ty+0.5,NODE_PACKET_COLOR[res]||"#e5c05a",6);
   return true;
 }
 function tryAutoDispatch(b){
-  if(!b.auto||b.caravan||!b.linked||b.cd>0)return;
+  if(!b.auto||!b.linked||b.cd>0)return;
+  if(!freeSellSlot(b))return;
   const res=b.autoRes||"wood";
   const qty=postQty(b,b.autoQty||10);
-  if((S.res[res]||0)>=qty*2)dispatchCaravan(b,res,qty,"sell");
+  const rt=routeFor(b);
+  if(qty<(rt.minQty||1))return;
+  if((S.res[res]||0)>=qty*2)dispatchCaravan(b,res,qty,"sell",rt.id);
 }
 function removePostCaravans(b){
   if(!b)return;
-  if(b.caravan){const i=S.caravans.indexOf(b.caravan);if(i>=0)S.caravans.splice(i,1);b.caravan=null;}
-  if(b.buyCaravan){const i=S.caravans.indexOf(b.buyCaravan);if(i>=0)S.caravans.splice(i,1);b.buyCaravan=null;}
+  for(const key of ["caravan","buyCaravan","caravan2"]){
+    if(b[key]){const i=S.caravans.indexOf(b[key]);if(i>=0)S.caravans.splice(i,1);b[key]=null;}
+  }
 }
 function tickCaravans(dt){
   for(let i=S.caravans.length-1;i>=0;i--){
@@ -3904,27 +5114,53 @@ function tickCaravans(dt){
       c.alpha=f<0.2?f/0.2:1;
     }
     if(c.elapsed>=c.full){
+      const slot=c.slot||(c.kind==="buy"?"buyCaravan":"caravan");
       if(c.kind==="sell"){
-        S.coins=(S.coins||0)+c.gain;
-        addFloater(post.tx+0.5,post.ty-0.35,"+"+c.gain+" мон.","coins");
-        spawnParticles(post.tx+0.5,post.ty+0.5,"#e5c05a",10);
-        post.caravan=null;
+        const robbed=c.risk>0&&Math.random()<c.risk;
+        if(robbed){
+          if(S.stats)S.stats.robbed++;
+          repAdd(-1.5);
+          let back=0;
+          if(c.insured)back=Math.round(c.baseValue*0.8);
+          if(back>0){
+            S.coins=(S.coins||0)+back;
+            addFloater(post.tx+0.5,post.ty-0.35,"+"+back+" мон. (страховка)","coins");
+            flash("Вагонетку ограбили! Страховка вернула "+back+" мон.");
+          }else{
+            addFloater(post.tx+0.5,post.ty-0.35,"−"+c.qty+" "+RES_NAME[c.res],"robbed");
+            flash("Вагонетку ограбили на маршруте «"+getRoute(c.route).name+"»!");
+          }
+          spawnParticles(post.tx+0.5,post.ty+0.5,"#f87171",12);
+        }else{
+          let gain=c.gain;
+          if(c.fine)gain=Math.max(0,Math.round(gain*(1-c.fine)));
+          S.coins=(S.coins||0)+gain;
+          if(S.stats){S.stats.sold+=c.qty;S.stats.trades++;S.stats.earned+=gain;}
+          S.pressure[c.res]=(S.pressure[c.res]||0)+c.qty*0.008;
+          repAdd(0.5*(S.mods.repGain||1));
+          contractProgress("deliver",{res:c.res,qty:c.qty});
+          addFloater(post.tx+0.5,post.ty-0.35,"+"+gain+" мон.","coins");
+          spawnParticles(post.tx+0.5,post.ty+0.5,"#e5c05a",10);
+        }
+        post[slot]=null;
         post.cd=postStats(post).cd;
       }else{
         S.res[c.res]=(S.res[c.res]||0)+c.qty;
+        if(S.stats)S.stats.bought+=c.qty;
         addFloater(post.tx+0.5,post.ty-0.35,"+"+c.qty+" "+RES_NAME[c.res].toLowerCase(),c.res);
         spawnParticles(post.tx+0.5,post.ty+0.5,NODE_PACKET_COLOR[c.res]||"#66c0f4",10);
-        post.buyCaravan=null;
+        post[slot]=null;
       }
       S.caravans.splice(i,1);
       if(tradePostOpen===post)renderTradePanel();
+      if(econOpen&&econTab==="overview")refreshEcon();
       continue;
     }
   }
   for(const b of S.buildings){
     if(b.type!=="trade_post")continue;
     if(b.cd>0)b.cd=Math.max(0,b.cd-dt);
-    if(!S.over&&b.auto&&b.linked&&!b.caravan&&b.cd<=0)tryAutoDispatch(b);
+    if(!S.over&&b.auto&&b.linked&&b.cd<=0&&freeSellSlot(b))tryAutoDispatch(b);
   }
 }
 
@@ -3938,7 +5174,8 @@ function drawCaravans(t){
     const perx=-diry, pery=dirx;
     const len=Math.hypot(bx-ax,by-ay);
     const gauge=TILE*0.25;
-    const cargoCol=c.kind==="buy"?(NODE_PACKET_COLOR[c.res]||"#66c0f4"):"#e5c05a";
+    const riskyC=c.kind==="sell"&&c.risk>0;
+    const cargoCol=c.kind==="buy"?(NODE_PACKET_COLOR[c.res]||"#66c0f4"):(riskyC?"#f2a0a0":"#e5c05a");
 
     ctx.save();
     // рельсы до края карты
@@ -4059,23 +5296,30 @@ function renderTradePanel(){
   const b=tradePostOpen;
   if(!b||!S)return;
   const st=postStats(b);
-  document.getElementById("trade-sub").textContent=`УР. ${b.lvl}/${MAX_BUILD_LVL} · РЕЙСЫ ×${st.speed.toFixed(2)} · ВМЕСТИМОСТЬ ×${st.cap.toFixed(2)}`;
+  const curRoute=routeFor(b);
+  document.getElementById("trade-sub").textContent=`УР. ${b.lvl}/${MAX_BUILD_LVL} · СКОРОСТЬ ×${st.speed.toFixed(2)} · ОБЪЁМ ×${st.cap.toFixed(2)} · СЛОТОВ ${st.slots}`;
   document.getElementById("trade-coins").textContent=Math.floor(S.coins||0);
   const body=document.getElementById("trade-body");
   const prices=tradePrices(tradeSelRes);
   const qty=postQty(b,tradeSelQty);
   const have=Math.floor(S.res[tradeSelRes]||0);
-  const sellActive=!!b.caravan, buyActive=!!b.buyCaravan;
+  const freeSlot=freeSellSlot(b);
+  const sellActive=!freeSlot, buyActive=!!b.buyCaravan;
 
   let statusHtml="";
-  const caravan=b.caravan;
   if(tradeTab==="sell"){
+    const caravan=b.caravan||b.caravan2||null;
     if(caravan){
       const left=Math.max(0,Math.ceil(caravan.full-caravan.elapsed));
-      const txt=caravan.phase==="out"?`Вагонетка с ${RES_INSTR[caravan.res]||RES_LABEL[caravan.res]} (${caravan.qty}) едет к краю карты · ${left} с`
+      const rn=caravan.route?getRoute(caravan.route).name:"";
+      const txt=caravan.phase==="out"?`Вагонетка с ${RES_INSTR[caravan.res]||RES_LABEL[caravan.res]} (${caravan.qty}) едет к краю карты${rn?" · "+rn:""} · ${left} с`
         :caravan.phase==="off"?`Сделка на рынке за краем карты · ${left} с`
-        :`Вагонетка возвращается с ${caravan.gain} монетами · ${left} с`;
+        :`Вагонетка возвращается${rn?" с маршрута «"+rn+"»":""} · ${left} с`;
       statusHtml=`<div class="t-status busy"><span class="t-dot"></span><span>${txt}</span></div>`;
+      if(st.slots>1&&b.caravan&&b.caravan2){
+        const l2=Math.max(0,Math.ceil(b.caravan2.full-b.caravan2.elapsed));
+        statusHtml+=`<div class="t-status busy"><span class="t-dot"></span><span>Второй слот: ${RES_NAME[b.caravan2.res]} (${b.caravan2.qty}) · ${l2} с</span></div>`;
+      }
     }else if(!b.linked){
       statusHtml=`<div class="t-status busy"><span class="t-dot" style="background:#e07070"></span><span>Нет связи с ядром — построй <b>роутер</b> рядом с постом</span></div>`;
     }else if(b.cd>0){
@@ -4086,7 +5330,7 @@ function renderTradePanel(){
       const autoHave=Math.floor(S.res[b.autoRes]||0);
       statusHtml=`<div class="t-status${autoHave>=need?"":" busy"}"><span class="t-dot"></span><span>${autoHave>=need?"Авто: вагонетка отправляется…":`Авто: ждёт ${RES_NAME[b.autoRes].toLowerCase()} (нужно ${need}, есть ${autoHave})`}</span></div>`;
     }else{
-      statusHtml=`<div class="t-status"><span class="t-dot"></span><span>Готов к отправке вагонетки</span></div>`;
+      statusHtml=`<div class="t-status"><span class="t-dot"></span><span>Готов к отправке вагонетки${b.caravan?" · есть свободный слот":""}</span></div>`;
     }
   }else{
     const bc=b.buyCaravan;
@@ -4103,10 +5347,11 @@ function renderTradePanel(){
 
   let resHtml="";
   for(const k of TRADE_ORDER){
-    const p=tradePrices(k);
-    const price=tradeTab==="sell"?`${p.sell} мон./шт`:`${p.buy} мон./шт`;
+    const sp=sellPrice(k,(k===tradeSelRes&&tradeTab==="sell")?curRoute:null);
+    const bp=buyPrice(k);
+    const price=tradeTab==="sell"?Math.max(1,Math.round(qty*sp)/qty).toFixed(1)+" мон./шт":Math.round(bp)+" мон./шт";
     resHtml+=`<button class="t-res-btn${k===tradeSelRes?" active":""}" data-tres="${k}">
-      <span class="res-ico" style="color:${TYPE_COLOR[k]||"#c7d5e0"}">${SVG[k]||""}</span>
+      <span class="res-ico" style="color:${RES_COLOR[k]||"#c7d5e0"}">${SVG[k]||""}</span>
       <span class="t-res-txt"><b>${RES_NAME[k]}</b><small>${price} · есть ${Math.floor(S.res[k])}</small></span>
     </button>`;
   }
@@ -4114,23 +5359,36 @@ function renderTradePanel(){
   for(const q of TRADE_QTYS){
     qtyHtml+=`<button class="t-qty-btn${q===tradeSelQty?" active":""}" data-tqty="${q}">${postQty(b,q)} шт</button>`;
   }
+  let routesHtml="";
+  if(tradeTab==="sell"){
+    routesHtml=`<div class="t-lbl" style="margin-top:2px">МАРШРУТ</div><div class="t-routes">`+
+      TRADE_ROUTES.map(r=>{
+        const av=routeAvailable(r);
+        const active=curRoute.id===r.id;
+        return `<button class="t-route${active?" active":""}${r.risk>0?" risky":""}" data-route="${r.id}" ${av?"":"disabled"}><b>${r.name}${r.risk>0?" · риск "+Math.round(r.risk*100)+"%":""}</b><small>${av?r.desc:"нужно: "+BUILDINGS[r.need].name}</small></button>`;
+      }).join("")+`</div>`;
+  }
   let calcHtml="", actionHtml="", autoHtml="";
   if(tradeTab==="sell"){
-    const gain=Math.max(1,Math.round(qty*prices.sell));
-    const trip=Math.round(tripDuration(b,qty,"sell"));
-    const canSend=!sellActive&&b.linked&&b.cd<=0&&have>=qty;
+    const gain=Math.max(1,Math.round(qty*sellPrice(tradeSelRes,curRoute)));
+    const trip=Math.round(tripDuration(b,qty,"sell",curRoute));
+    const minQ=curRoute.minQty||1;
+    const canSend=!!freeSlot&&b.linked&&b.cd<=0&&have>=qty&&qty>=minQ;
+    const baseVal=qty*(S.market[tradeSelRes]||BASE_PRICE[tradeSelRes]||1);
+    const insNote=curRoute.risk>0?(hasActive("insurance")?` · страховка ${Math.round(baseVal*0.05)} мон. (возврат 80%)`:" · без страховки"):"";
     calcHtml=`<div class="t-calc"><span>Погрузить: <b>${qty} ${RES_LABEL[tradeSelRes]}</b></span><span>Доход: <b>+${gain} мон.</b></span></div>
-      <div class="t-calc sub"><span>Рейс туда-обратно: <b>~${trip} с</b></span><span>Больше груз — дольше рейс</span></div>`;
-    actionHtml=`<button class="t-send" id="trade-send" ${canSend?"":"disabled"}>${sellActive?"ВАГОНЕТКА УЖЕ В ПУТИ":(!b.linked?"НЕТ СВЯЗИ С ЯДРОМ":(b.cd>0?`ПЕРЕЗАРЯДКА · ${Math.ceil(b.cd)} с`:(have<qty?`НЕ ХВАТАЕТ ${RES_NAME[tradeSelRes].toUpperCase()}`:"ОТПРАВИТЬ ВАГОНЕТКУ")))}</button>`;
-    autoHtml=`<label class="t-auto"><input type="checkbox" id="trade-auto" ${b.auto?"checked":""}><span>Авто-отправка (когда ресурса хватает на 2 рейса)</span></label>`;
+      <div class="t-calc sub"><span>Рейс туда-обратно: <b>~${trip} с</b>${curRoute.risk>0?" · риск "+Math.round(curRoute.risk*100)+"%":""}</span><span>${curRoute.desc}${insNote}</span></div>`;
+    const why=sellActive?"ОБА СЛОТА ЗАНЯТЫ":(!b.linked?"НЕТ СВЯЗИ С ЯДРОМ":(b.cd>0?`ПЕРЕЗАРЯДКА · ${Math.ceil(b.cd)} с`:(have<qty?`НЕ ХВАТАЕТ ${RES_NAME[tradeSelRes].toUpperCase()}`:(qty<minQ?`НУЖНО ОТ ${minQ} ЕД.`:"ОТПРАВИТЬ ВАГОНЕТКУ"))));
+    actionHtml=`<button class="t-send" id="trade-send" ${canSend?"":"disabled"}>${canSend?"ОТПРАВИТЬ ВАГОНЕТКУ":why}</button>`;
+    autoHtml=`<label class="t-auto"><input type="checkbox" id="trade-auto" ${b.auto?"checked":""}><span>Авто-отправка по выбранному маршруту (когда ресурса хватает на 2 рейса)</span></label>`;
   }else{
-    const cost=Math.max(1,Math.round(qty*prices.buy));
-    const trip=Math.round(tripDuration(b,qty,"buy"));
+    const cost=Math.max(1,Math.round(qty*buyPrice(tradeSelRes)));
+    const trip=Math.round(tripDuration(b,qty,"buy",null));
     const canBuy=!buyActive&&b.linked&&(S.coins||0)>=cost;
     calcHtml=`<div class="t-calc"><span>Получить: <b>${qty} ${RES_LABEL[tradeSelRes]}</b></span><span>Стоимость: <b>−${cost} мон.</b></span></div>
       <div class="t-calc sub"><span>Рейс туда-обратно: <b>~${trip} с</b></span><span>Больше груз — дольше рейс</span></div>`;
     actionHtml=`<button class="t-send buy" id="trade-send" ${canBuy?"":"disabled"}>${buyActive?"ВАГОНЕТКА УЖЕ В ПУТИ":(!b.linked?"НЕТ СВЯЗИ С ЯДРОМ":((S.coins||0)<cost?"НЕ ХВАТАЕТ МОНЕТ":"ЗАКАЗАТЬ ДОСТАВКУ"))}</button>`;
-    autoHtml=`<div class="t-info">Заказанный ресурс привезёт вагонетка с края карты. Цена закупки снижается технологиями ветки «Торговля».</div>`;
+    autoHtml=`<div class="t-info">Заказанный ресурс привезёт вагонетка с края карты. Цена закупки зависит от рыночной цены и снижается технологиями ветки «Торговля». Мгновенная покупка и продажа — на Бирже (кнопка с монетами / E).</div>`;
   }
   let upgHtml="";
   const uc=upgradeCost(b);
@@ -4151,13 +5409,15 @@ function renderTradePanel(){
     </div>
     <div class="t-res">${resHtml}</div>
     <div class="t-row"><span class="t-lbl">ОБЪЁМ</span>${qtyHtml}</div>
+    ${routesHtml}
     ${calcHtml}
     ${actionHtml}
     ${autoHtml}
     ${upgHtml}
-    <div class="t-info">Вагонетка увозит груз за край карты и возвращается с монетами. Чем больше груз, тем дольше рейс; улучшения поста и технологии ускоряют его. Монеты нужны для улучшения ядра с 9 уровня и торгового поста с 5 уровня.</div>
+    <div class="t-info">Вагонетка увозит груз за край карты и возвращается с монетами. Чем больше груз, тем дольше рейс. Цена продажи = рыночная цена × бонус маршрута × бонус репутации ${Math.round(Math.min(100,S.rep||0)*0.15)}% × бонусы зданий − комиссия ${Math.round(feeRate()*100)}%. Цены меняются каждый день.</div>
   `;
   body.querySelectorAll("[data-ttab]").forEach(el=>el.onclick=()=>{tradeTab=el.dataset.ttab;renderTradePanel();});
+  body.querySelectorAll("[data-route]").forEach(el=>el.onclick=()=>{b.route=el.dataset.route;renderTradePanel();});
   body.querySelectorAll("[data-tres]").forEach(el=>el.onclick=()=>{
     tradeSelRes=el.dataset.tres;
     if(b.auto){b.autoRes=tradeSelRes;b.autoQty=tradeSelQty;}
@@ -4171,7 +5431,7 @@ function renderTradePanel(){
   const sendBtn=document.getElementById("trade-send");
   if(sendBtn)sendBtn.onclick=()=>{
     const amt=postQty(b,tradeSelQty);
-    if(dispatchCaravan(b,tradeSelRes,amt,tradeTab==="sell"?"sell":"buy")){
+    if(dispatchCaravan(b,tradeSelRes,amt,tradeTab==="sell"?"sell":"buy",tradeTab==="sell"?curRoute.id:null)){
       renderTradePanel();
       updateHUD(true);
     }
@@ -4189,6 +5449,168 @@ function renderTradePanel(){
 document.getElementById("trade-close").onclick=closeTradePanel;
 tradeEl.addEventListener("pointerenter",()=>{tradeHover=true;});
 tradeEl.addEventListener("pointerleave",()=>{tradeHover=false;});
+
+/* ============ Окно экономики ============ */
+let econOpen=false, econTab="overview", econHover=false, lastEconRefresh=0;
+const econEl=document.getElementById("econ");
+const ECON_TABS=[{id:"overview",name:"ОБЗОР"},{id:"market",name:"РЫНОК"},{id:"bank",name:"БАНК"},{id:"contracts",name:"КОНТРАКТЫ"},{id:"auction",name:"АУКЦИОН"}];
+function openEcon(){
+  if(!S||S.placingBase||S.over)return;
+  if(tradePostOpen)closeTradePanel();
+  if(treeOpen)closeTree();
+  if(paused)togglePause(true);
+  econOpen=true;
+  hideTooltip();
+  renderEcon();
+  econEl.classList.remove("hide");
+}
+function closeEcon(){
+  econOpen=false;
+  econHover=false;
+  econEl.classList.add("hide");
+}
+function refreshEcon(){
+  if(econOpen)renderEcon();
+}
+function renderEcon(){
+  if(!S||!econOpen)return;
+  document.getElementById("econ-coins").textContent=Math.floor(S.coins||0);
+  document.getElementById("econ-sub").textContent=`РЕПУТАЦИЯ ${Math.round(S.rep||0)}/100 · КОМИССИЯ ${Math.round(feeRate()*100)}% · ИНФЛЯЦИЯ ×${(S.inflation||1).toFixed(2)}`;
+  const tabs=document.getElementById("econ-tabs");
+  tabs.innerHTML=ECON_TABS.map(t=>`<button class="econ-tab${t.id===econTab?" active":""}" data-etab="${t.id}">${t.name}${t.id==="contracts"&&S.tech&&S.tech.contracts?" ("+S.contracts.length+")":""}</button>`).join("");
+  tabs.querySelectorAll("[data-etab]").forEach(el=>el.onclick=()=>{econTab=el.dataset.etab;renderEcon();});
+  const body=document.getElementById("econ-body");
+  const coins=Math.floor(S.coins||0);
+  let h="";
+  if(econTab==="overview"){
+    const rates=calcRates();
+    const repBonus=Math.min(100,S.rep||0)*0.15;
+    h+=`<div class="ec-sec">СВОДКА <b>${coins} мон.</b></div>`;
+    h+=`<div class="ec-grid">
+      <div class="ec-cell"><span>Репутация</span><b>${Math.round(S.rep||0)}/100 <span class="up">+${repBonus.toFixed(1)}%</span></b><span>растёт с каждой сделкой</span></div>
+      <div class="ec-cell"><span>Комиссия торговли</span><b>${Math.round(feeRate()*100)}%</b><span>${hasActive("exchange")?"биржа: 8%":"базовая 15%"}</span></div>
+      <div class="ec-cell"><span>Налог</span><b>${taxAmount()} мон./день</b><span>${hasActive("taxoffice")?"налоговая: −30%":(S.tech&&S.tech.taxcut?"таможня: −25%":"базовая ставка")}</span></div>
+      <div class="ec-cell"><span>Инфляция</span><b>×${(S.inflation||1).toFixed(2)}</b><span>+1% в день</span></div>
+      <div class="ec-cell"><span>Событие рынка</span><b>${S.marketEvent?RES_NAME[S.marketEvent.res]+" ×"+S.marketEvent.mul:"—"}</b><span>${S.marketEvent?"ещё "+S.marketEvent.days+" дн.":"спокойный рынок"}</span></div>
+      <div class="ec-cell"><span>Кризис</span><b>${S.crisis?S.crisis.name:"—"}</b><span>${S.crisis?Math.ceil(S.crisis.t)+" с":"нет"}</span></div>
+    </div>`;
+    h+=`<div class="ec-sec">ПОТОКИ РЕСУРСОВ <b>нетто</b></div>`;
+    for(const k of RES_LIST){
+      const r=rates[k]||0;
+      h+=`<div class="ec-price"><span class="res-ico" style="color:${RES_COLOR[k]}">${SVG[k]||""}</span><span class="ep-name">${RES_NAME[k]}</span><span class="ep-val">${Math.floor(S.res[k]||0)}</span><span class="ep-sub ${r>=0?"ec-trend up":"ec-trend dn"}">${r>=0?"+":"−"}${Math.abs(r).toFixed(2)}/с</span></div>`;
+    }
+    const actNames=["bank","exchange","taxoffice","insurance","comcenter","stockterm","market_sq","depot_trade","export_term","auction","blackmarket","port"];
+    const actList=actNames.filter(t=>hasActive(t)).map(t=>BUILDINGS[t].name);
+    h+=`<div class="ec-sec">АКТИВНЫЕ ЭКОНОМ-ЗДАНИЯ</div>`;
+    h+=`<div class="ec-note${actList.length?" good":""}">${actList.length?actList.join(" · "):"Пока нет. Открывай вкладку «ЭКОНОМИКА» в панели строительства."}</div>`;
+    const stt=S.stats||{};
+    h+=`<div class="ec-sec">СТАТИСТИКА</div><div class="ec-grid">
+      <div class="ec-cell"><span>Сделок</span><b>${stt.trades||0}</b></div>
+      <div class="ec-cell"><span>Продано</span><b>${stt.sold||0}</b></div>
+      <div class="ec-cell"><span>Заработано</span><b>${stt.earned||0} мон.</b></div>
+      <div class="ec-cell"><span>Ограблено рейсов</span><b>${stt.robbed||0}</b></div>
+      <div class="ec-cell"><span>Контрактов выполнено</span><b>${stt.contracts||0}</b></div>
+      <div class="ec-cell"><span>Куплено ресурсов</span><b>${stt.bought||0}</b></div>
+      <div class="ec-cell"><span>Уплачено налогов</span><b>${stt.taxes||0} мон.</b></div>
+    </div>`;
+  }else if(econTab==="market"){
+    const ex=hasActive("exchange");
+    h+=`<div class="ec-note ${ex?"good":"warn"}">${ex?"Биржа работает: мгновенная продажа и покупка по рыночной цене (комиссия "+Math.round(feeRate()*100)+"%).":"Постройте Биржу (вкладка «ЭКОНОМИКА» в панели), чтобы торговать мгновенно. Пока доступны только рейсы вагонеток."}</div>`;
+    for(const k of RES_LIST){
+      const p=S.market[k]||BASE_PRICE[k];
+      const base=(BASE_PRICE[k]||1)*(S.inflation||1);
+      const trend=S.marketTrend[k]||"flat";
+      const trTxt=trend==="up"?"РОСТ":trend==="dn"?"СНИЖ.":"РОВНО";
+      const trCls=trend==="up"?"ec-trend up":trend==="dn"?"ec-trend dn":"";
+      const ev=priceEventMul(k);
+      const sp=sellPrice(k,null), bp=buyPrice(k);
+      h+=`<div class="ec-res">
+        <div class="ec-res-head"><span class="res-ico" style="color:${RES_COLOR[k]}">${SVG[k]||""}</span><span>${RES_NAME[k]}</span><span class="ec-trend ${trCls}" style="margin-left:8px">${trTxt}</span><span class="ec-have">есть ${Math.floor(S.res[k]||0)}</span></div>
+        <div class="ec-price"><span class="ep-name">Рынок</span><span class="ep-val">${p.toFixed(1)}</span><span class="ep-sub">${ev!==1?"событие ×"+ev:"база "+base.toFixed(1)}</span></div>
+        <div class="ec-price"><span class="ep-name">Продажа</span><span class="ep-val">${sp.toFixed(1)}</span><span class="ep-sub">покупка ${bp.toFixed(1)}</span></div>
+        <div class="ec-row2">
+          <button class="ec-btn good" data-ex="sell:${k}:10" ${ex&&(S.res[k]||0)>=10?"":"disabled"}>Продать 10 <b>+${Math.round(10*sp)}</b></button>
+          <button class="ec-btn good" data-ex="sell:${k}:100" ${ex&&(S.res[k]||0)>=100?"":"disabled"}>Продать 100 <b>+${Math.round(100*sp)}</b></button>
+        </div>
+        <div class="ec-row2">
+          <button class="ec-btn" data-ex="buy:${k}:10" ${ex&&coins>=Math.round(10*bp)?"":"disabled"}>Купить 10 <b>−${Math.round(10*bp)}</b></button>
+          <button class="ec-btn" data-ex="buy:${k}:100" ${ex&&coins>=Math.round(100*bp)?"":"disabled"}>Купить 100 <b>−${Math.round(100*bp)}</b></button>
+        </div>
+      </div>`;
+    }
+  }else if(econTab==="bank"){
+    const bank=hasActive("bank");
+    const inc=Math.min(coins,5000)*0.005;
+    h+=`<div class="ec-sec">БАНК <b>${bank?"работает":"не построен"}</b></div>`;
+    h+=`<div class="ec-note ${bank?"good":"warn"}">${bank?"Начисляет 0.5% в день на монеты до 5000 (сегодня ≈ +"+inc.toFixed(1)+" мон.).":"Постройте Банк, чтобы открыть вклады, кредиты и облигации."}</div>`;
+    h+=`<div class="ec-row2"><button class="ec-btn gold" data-ec="loan100" ${bank&&(S.loan||0)+100<=500?"":"disabled"}>Кредит 100 <b>4%/день</b></button><button class="ec-btn gold" data-ec="loan300" ${bank&&(S.loan||0)+300<=500?"":"disabled"}>Кредит 300 <b>4%/день</b></button></div>`;
+    h+=`<div class="ec-row"><span>Долг по кредиту</span><b>${Math.ceil(S.loan||0)} мон.${S.loan?" · "+S.loanDays+" дн.":""}</b><button class="ec-btn bad" data-ec="repay" ${S.loan&&coins>0?"":"disabled"} style="padding:4px 8px">Погасить</button></div>`;
+    h+=`<div class="ec-sec">ОБЛИГАЦИИ <b>100 → 135 за 5 дней</b></div>`;
+    h+=`<div class="ec-row2"><button class="ec-btn gold" data-ec="bond" ${bank&&coins>=100?"":"disabled"}>Купить облигацию <b>−100</b></button></div>`;
+    if((S.bonds||[]).length){
+      h+=`<div class="ec-note">${S.bonds.map(b=>"погашение через "+b.days+" дн. · +"+b.payout+" мон.").join("<br>")}</div>`;
+    }else{
+      h+=`<div class="ec-note">Облигаций нет.</div>`;
+    }
+    const stk=hasActive("stockterm");
+    h+=`<div class="ec-sec">ФОНДОВЫЙ ТЕРМИНАЛ <b>${S.fund||0} мон.</b></div>`;
+    h+=`<div class="ec-note ${stk?(S.fundOk===false?"bad":"good"):"warn"}">${stk?"8% в день. Риск краха 5% в день — потеря 40% вклада.":"Постройте Фондовый терминал, чтобы вкладывать монеты под 8% в день."}</div>`;
+    h+=`<div class="ec-row2"><button class="ec-btn" data-ec="fund100" ${stk&&coins>=100?"":"disabled"}>Вложить 100</button><button class="ec-btn" data-ec="fund500" ${stk&&coins>=500?"":"disabled"}>Вложить 500</button><button class="ec-btn bad" data-ec="fundOut" ${stk&&(S.fund||0)>0?"":"disabled"}>Снять всё</button></div>`;
+  }else if(econTab==="contracts"){
+    if(!S.tech||!S.tech.contracts){
+      h+=`<div class="ec-note warn">Контракты открываются технологией «Контракты» в ветке «Торговля» дерева прокачки (T).</div>`;
+    }else{
+      h+=`<div class="ec-note">Выполняй контракты и получай монеты и репутацию. Срок каждого — 5 дней; новые появляются автоматически.</div>`;
+      if(!S.contracts.length)h+=`<div class="ec-note warn">Нет активных контрактов.</div>`;
+      for(const c of S.contracts){
+        const prog=c.type==="nop_loss"?(c.progress>=1?"выполнено":"пережить ночь без потерь"):`${Math.floor(c.progress)} / ${c.target}`;
+        h+=`<div class="ec-res">
+          <div class="ec-res-head"><span class="res-ico" style="color:#e5c05a">${SVG.contract||SVG.trade||""}</span><span>${c.title}</span><span class="ec-have">срок ${c.days} дн.</span></div>
+          <div class="ec-price"><span class="ep-name">Прогресс</span><span class="ep-val" style="color:#c7d5e0;font-weight:700;font-size:10.5px">${prog}</span><span class="ep-sub">награда ${c.reward} мон.</span></div>
+          <div class="ec-note good">+${c.rep} репутации</div>
+        </div>`;
+      }
+      h+=`<div class="ec-note">Всего выполнено: ${(S.stats&&S.stats.contracts)||0}</div>`;
+    }
+  }else if(econTab==="auction"){
+    if(!hasActive("auction")){
+      h+=`<div class="ec-note warn">Аукционный дом не построен. Открой технологию «Аукционный дом» и построй здание — каждый день будет появляться лот со скидкой 30–45%.</div>`;
+    }else if(!S.auction){
+      h+=`<div class="ec-note warn">Сегодня лотов нет — новый лот появляется каждый день.</div>`;
+    }else{
+      const a=S.auction;
+      h+=`<div class="ec-sec">ЛОТ ДНЯ <b>−${Math.round(a.disc*100)}%</b></div>`;
+      h+=`<div class="ec-res">
+        <div class="ec-res-head"><span class="res-ico" style="color:${RES_COLOR[a.res]}">${SVG[a.res]||""}</span><span>${RES_NAME[a.res]}</span><span class="ec-have">${a.qty} шт</span></div>
+        <div class="ec-price"><span class="ep-name">Цена лота</span><span class="ep-val">${a.price} мон.</span><span class="ep-sub">рынок ${Math.round(a.qty*(S.market[a.res]||1))} мон.</span></div>
+        <button class="ec-btn gold" data-ec="auction" ${coins>=a.price?"":"disabled"}>Купить лот <b>−${a.price}</b></button>
+      </div>`;
+    }
+  }
+  body.innerHTML=h;
+  body.querySelectorAll("[data-ex]").forEach(el=>el.onclick=()=>{
+    const [side,k,q]=el.dataset.ex.split(":");
+    exchangeTrade(k,parseInt(q)||10,side);
+  });
+  body.querySelectorAll("[data-ec]").forEach(el=>el.onclick=()=>{
+    const a=el.dataset.ec;
+    if(a==="loan100")takeLoan(100);
+    else if(a==="loan300")takeLoan(300);
+    else if(a==="repay")repayLoan();
+    else if(a==="bond")buyBond();
+    else if(a==="fund100")fundMove(100);
+    else if(a==="fund500")fundMove(500);
+    else if(a==="fundOut")fundMove(-(S.fund||0));
+    else if(a==="auction")buyAuction();
+    renderEcon();
+  });
+}
+document.getElementById("econ-close").onclick=closeEcon;
+econEl.addEventListener("pointerenter",()=>{econHover=true;});
+econEl.addEventListener("pointerleave",()=>{econHover=false;});
+const coinBoxEl=document.getElementById("coin-box");
+if(coinBoxEl)coinBoxEl.onclick=()=>{if(econOpen)closeEcon();else openEcon();};
+
 
 /* Tooltip */
 const tooltipEl=document.getElementById("tooltip");
@@ -4222,7 +5644,9 @@ function buildingTooltipHtml(b){
     html+=`<div class="tt-row"><span>Урон</span><span>${Math.round(ld)}</span></div>`;
     if(def.burn)html+=`<div class="tt-row"><span>Поджог</span><span>${Math.round(def.burn*S.mods.dmg*lvlDmg(b.lvl))}/с</span></div>`;
     html+=`<div class="tt-row"><span>Скорость</span><span>${(1/(def.rof/(S.mods.rof*lvlRate(b.lvl)))).toFixed(1)}/с</span></div>`;
-    html+=`<div class="tt-row"><span>Радиус</span><span>${(def.range*S.mods.range).toFixed(1)}</span></div>`;
+    html+=`<div class="tt-row"><span>Радиус</span><span>${turretRange(b,def).toFixed(1)}</span></div>`;
+    const rab=rangeAuraBonus(b);
+    if(rab>0.001)html+=`<div class="tt-row"><span>Бонус вышек и радаров</span><span>+${Math.round(rab*100)}%</span></div>`;
     if(def.splash)html+=`<div class="tt-row"><span>Сплэш</span><span>${(def.splash*S.mods.splash).toFixed(1)}</span></div>`;
     if(def.chain)html+=`<div class="tt-row"><span>Цепь</span><span>${def.chain+Math.round(S.mods.chain||0)}</span></div>`;
     if(def.slow)html+=`<div class="tt-row"><span>Замедление</span><span>${Math.round(Math.min(0.75,def.slow+(S.mods.slow||0))*100)}%</span></div>`;
@@ -4235,12 +5659,28 @@ function buildingTooltipHtml(b){
     html+=`<div class="tt-row"><span>Добыча</span><span>${rr.toFixed(2)} ${RES_LABEL[def.supply]}/с</span></div>`;
     if(productionBoost(b)>1.001)html+=`<div class="tt-row"><span>Бонус склада</span><span>+${Math.round((productionBoost(b)-1)*100)}%</span></div>`;
   }
+  if(def.conv){
+    const lv=lvlOut(b.lvl)*(S.mods.proc||1);
+    html+=`<div class="tt-row"><span>Переработка</span><span>+${(def.conv.rate*lv).toFixed(2)} ${RES_LABEL[def.conv.out]}/с</span></div>`;
+    const ins=Object.entries(def.conv.in).map(([k,v])=>`${(v*lv).toFixed(2)} ${RES_LABEL[k]}`).join(" + ");
+    html+=`<div class="tt-row"><span>Расход</span><span>${ins}/с</span></div>`;
+    if(!b.linked)html+=`<div class="tt-row"><span>Сырьё</span><span>${Object.keys(def.conv.in).map(k=>Math.floor(S.res[k]||0)+" "+RES_LABEL[k]).join(" · ")}</span></div>`;
+  }
+  if(def.shield){
+    html+=`<div class="tt-row"><span>Щит ядра</span><span>+${Math.round(def.shield*(1+0.5*(b.lvl-1)))} HP</span></div>`;
+  }
+  if(def.rangeBoost){
+    html+=`<div class="tt-row"><span>Дальность турелей</span><span>+${Math.round(def.rangeBoost*(1+0.25*(b.lvl-1))*100)}% · радиус ${def.auraRange} кл.</span></div>`;
+  }
+  if(["bank","exchange","taxoffice","insurance","comcenter","stockterm","market_sq","depot_trade","export_term","auction","blackmarket","port","reactor"].includes(b.type)){
+    html+=`<div class="tt-row"><span>Статус</span><span>${b.linked?"работает":"нет связи с ядром"}</span></div>`;
+  }
   if(def.healRate){
     const hr=def.healRate*S.mods.heal*lvlHeal(b.lvl);
     html+=`<div class="tt-row"><span>Лечит</span><span>${hr.toFixed(1)} HP/с</span></div>`;
     html+=`<div class="tt-row"><span>Радиус</span><span>${def.healRange}</span></div>`;
   }
-  if(def.auraRange){
+  if(def.auraRange&&(def.prodBoost||def.ammoSave)){
     const auraVal=(def.prodBoost?def.prodBoost*depotAuraLevel(b):def.ammoSave*workshopAuraLevel(b))*(S.mods[def.prodBoost?"depot":"workshop"]||1);
     html+=`<div class="tt-row"><span>Радиус ауры</span><span>${def.auraRange} кл.</span></div>`;
     html+=`<div class="tt-row"><span>${def.prodBoost?"Ускорение шахт":"Экономия боеприпасов"}</span><span>+${Math.round(auraVal*100)}%</span></div>`;
@@ -4255,11 +5695,14 @@ function buildingTooltipHtml(b){
   }
   if(b.type==="trade_post"){
     const st=postStats(b);
-    const p=tradePrices("wood"), pc=tradePrices("crystal");
-    html+=`<div class="tt-row"><span>Рейсы</span><span>×${st.speed.toFixed(2)} скорость · ×${st.cap.toFixed(2)} объём</span></div>`;
-    html+=`<div class="tt-row"><span>Цены продажи</span><span>дерево ${p.sell} · кристалл ${pc.sell}</span></div>`;
+    const rt=routeFor(b);
+    const p=tradePrices("wood");
+    const cv=b.caravan||b.caravan2||null;
+    html+=`<div class="tt-row"><span>Рейсы</span><span>×${st.speed.toFixed(2)} скорость · ×${st.cap.toFixed(2)} объём · слотов ${st.slots}</span></div>`;
+    html+=`<div class="tt-row"><span>Маршрут</span><span>${rt.name} · ×${rt.mult.toFixed(2)}${rt.risk>0?" · риск "+Math.round(rt.risk*100)+"%":""}</span></div>`;
+    html+=`<div class="tt-row"><span>Цена дерева</span><span>${p.sell} прод. · ${p.buy} закуп.</span></div>`;
     html+=`<div class="tt-row"><span>Авто-отправка</span><span>${b.auto?"вкл · "+RES_NAME[b.autoRes]+" ×"+postQty(b,b.autoQty||10):"выкл"}</span></div>`;
-    if(b.caravan)html+=`<div class="tt-row"><span>Вагонетка</span><span>${b.caravan.phase==="back"?"возвращается":b.caravan.phase==="off"?"на рынке":"в пути"} · ${Math.ceil(b.caravan.full-b.caravan.elapsed)} с</span></div>`;
+    if(cv)html+=`<div class="tt-row"><span>Вагонетка</span><span>${cv.phase==="back"?"возвращается":cv.phase==="off"?"на рынке":"в пути"} · ${Math.ceil(cv.full-cv.elapsed)} с</span></div>`;
     else if(b.cd>0)html+=`<div class="tt-row"><span>Перезарядка</span><span>${Math.ceil(b.cd)} с</span></div>`;
     if(b.buyCaravan)html+=`<div class="tt-row"><span>Доставка</span><span>${RES_NAME[b.buyCaravan.res]} · ${Math.ceil(b.buyCaravan.full-b.buyCaravan.elapsed)} с</span></div>`;
   }
@@ -4267,7 +5710,7 @@ function buildingTooltipHtml(b){
     html+=`<div class="tt-row"><span>Регенерация</span><span>+${S.mods.regen} HP/с днём</span></div>`;
   }
   html+=`<div class="tt-desc">${def.desc}</div>`;
-  if(b.linked===false && (def.supply||def.dmg||def.healRate||def.trade||def.auraRange||def.coinRate)){
+  if(b.linked===false && b.type!=="wall"){
     html+=`<div class="tt-upg bad">Нет связи с ядром через роутер!</div>`;
   }
   if(b.type==="trade_post"){
@@ -4304,9 +5747,9 @@ function showBuildingTooltip(b, px, py){
 }
 
 function nodeTooltipHtml(n){
-  const names={wood:"Дерево", stone:"Камень", iron:"Железо", crystal:"Кристаллы"};
+  const names={wood:"Дерево", stone:"Камень", iron:"Железо", crystal:"Кристаллы и уран"};
   return `<div class="tt-title">Жила: ${names[n.type]||n.type}</div>
-    <div class="tt-desc">Поставь шахту на соседней клетке, чтобы добывать этот ресурс. Нужна связь с ядром через роутеры.</div>`;
+    <div class="tt-desc">Поставь шахту на соседней клетке, чтобы добывать этот ресурс. Нужна связь с ядром через роутеры.${n.type==="crystal"?" Урановую шахту тоже ставят у кристальной жилы.":""}</div>`;
 }
 
 /* Panel */
@@ -4387,11 +5830,20 @@ function renderItems(){
         const r0=def.rate*S.mods.rate*S.resMul;
         html+=`<div class="tt-row"><span>Добыча</span><span>${r0.toFixed(2)} ${RES_LABEL[def.supply]}/с</span></div>`;
       }
+      if(def.conv){
+        const lv=(S.mods.proc||1);
+        html+=`<div class="tt-row"><span>Переработка</span><span>+${(def.conv.rate*lv).toFixed(2)} ${RES_LABEL[def.conv.out]}/с</span></div>`;
+        const ins=Object.entries(def.conv.in).map(([k,v])=>`${(v*lv).toFixed(2)} ${RES_LABEL[k]}`).join(" + ");
+        html+=`<div class="tt-row"><span>Расход</span><span>${ins}/с</span></div>`;
+        html+=`<div class="tt-row"><span>Сырьё</span><span>${Object.keys(def.conv.in).map(k=>Math.floor(S.res[k]||0)+" "+RES_LABEL[k]).join(" · ")}</span></div>`;
+      }
+      if(def.shield)html+=`<div class="tt-row"><span>Щит ядра</span><span>+${def.shield} HP за ур.</span></div>`;
+      if(def.rangeBoost)html+=`<div class="tt-row"><span>Дальность турелей</span><span>+${Math.round(def.rangeBoost*100)}% · радиус ${def.auraRange} кл.</span></div>`;
       if(def.healRate){
         html+=`<div class="tt-row"><span>Лечит</span><span>${(def.healRate*S.mods.heal).toFixed(1)}/с</span></div>`;
         html+=`<div class="tt-row"><span>Радиус</span><span>${def.healRange}</span></div>`;
       }
-      if(def.auraRange){
+      if(def.auraRange&&(def.prodBoost||def.ammoSave)){
         html+=`<div class="tt-row"><span>Радиус ауры</span><span>${def.auraRange} кл.</span></div>`;
         if(def.prodBoost)html+=`<div class="tt-row"><span>Ускорение шахт</span><span>+${Math.round(def.prodBoost*(S.mods.depot||1)*100)}% за ур.</span></div>`;
         if(def.ammoSave)html+=`<div class="tt-row"><span>Экономия боеприпасов</span><span>${Math.round(def.ammoSave*(S.mods.workshop||1)*100)}% за ур.</span></div>`;
@@ -4402,15 +5854,21 @@ function renderItems(){
       }
       if(type==="router")html+=`<div class="tt-row"><span>Радиус</span><span>${S.mods.routerR} кл.</span></div>`;
       if(type==="trade_post"){
-        const p=tradePrices("wood"), pc=tradePrices("crystal");
+        const p=tradePrices("wood");
         html+=`<div class="tt-row"><span>Рейсы</span><span>×${(S.mods.tradeSpeed||1).toFixed(2)} скорость · ×${(S.mods.batch||1).toFixed(2)} объём</span></div>`;
-        html+=`<div class="tt-row"><span>Рейс с 10 ед.</span><span>~${Math.round(tripDuration({lvl:1},10,"sell"))} с</span></div>`;
-        html+=`<div class="tt-row"><span>Цены</span><span>дерево ${p.sell} · кристалл ${pc.sell} мон./шт</span></div>`;
+        html+=`<div class="tt-row"><span>Рейс с 10 ед.</span><span>~${Math.round(tripDuration({lvl:1},10,"sell",null))} с</span></div>`;
+        html+=`<div class="tt-row"><span>Цена дерева</span><span>${p.sell} прод. · ${p.buy} закуп.</span></div>`;
+        html+=`<div class="tt-row"><span>Маршруты</span><span>6 маршрутов, ×1…×2.5, есть риск</span></div>`;
       }
       html+=`<div class="tt-desc">${def.desc}</div>`;
       html+=`<div class="tt-row"><span>Стоимость</span><span>${formatCost(def.cost)}</span></div>`;
       if(def.tech && S && !S.tech[def.tech]){
         html+=`<div class="tt-upg warn">Требует технологию в древе</div>`;
+      }
+      if(def.needBase&&S&&S.baseLevel<def.needBase){
+        html+=`<div class="tt-upg warn">Нужно ядро ${def.needBase} уровня и клетка рядом с ядром</div>`;
+      }else if(def.nearCore){
+        html+=`<div class="tt-upg warn">Ставится только вплотную к ядру</div>`;
       }
       return html;
     };
@@ -4551,6 +6009,7 @@ window.addEventListener("keydown",e=>{
   keys[e.code]=true;
   if(!S)return;
   if(e.code==="Escape"){
+    if(econOpen){closeEcon();return}
     if(tradePostOpen){closeTradePanel();return}
     if(paused){togglePause();return}
     selectedType=null;demolishMode=false;
@@ -4558,7 +6017,8 @@ window.addEventListener("keydown",e=>{
     updateHUD(true);
     return;
   }
-  if(e.code==="KeyT"){if(!S.placingBase&&!S.over){if(treeOpen)closeTree();else openTree()}return}
+  if(e.code==="KeyT"){if(!S.placingBase&&!S.over){if(econOpen)closeEcon();if(treeOpen)closeTree();else openTree()}return}
+  if(e.code==="KeyE"){if(!S.placingBase&&!S.over){if(econOpen)closeEcon();else openEcon()}return}
   if(e.code==="Space"){e.preventDefault();togglePause();return}
   if(treeOpen||paused)return;
   const n=parseInt(e.key);
@@ -4587,7 +6047,7 @@ function togglePause(forceOff){
   btnPause.classList.toggle("active",paused);
   const pv=document.getElementById("pause");
   if(pv)pv.classList.toggle("hide",!paused);
-  if(paused){if(tradePostOpen)closeTradePanel();if(treeOpen)closeTree();}
+  if(paused){if(tradePostOpen)closeTradePanel();if(treeOpen)closeTree();if(econOpen)closeEcon();}
 }
 btnPause.onclick=togglePause;
 
@@ -4653,17 +6113,39 @@ function playSound(kind){
 }
 
 /* Game over / start */
+function triggerWin(){
+  if(!S||S.over)return;
+  S.win=true;
+  S.over=true;
+  playSound("night");
+  const lt=document.getElementById("lose-title");
+  if(lt){lt.textContent="РЕАКТОР ЗАПУЩЕН";lt.classList.remove("red");lt.classList.add("win");}
+  document.getElementById("lose-days").textContent=S.day;
+  document.getElementById("lose-kills").textContent=S.kills;
+  document.getElementById("lose-diff").textContent=DIFFICULTY[S.difficulty].name;
+  document.getElementById("lose").classList.remove("hide");
+  if(treeOpen)closeTree();
+  if(tradePostOpen)closeTradePanel();
+  if(econOpen)closeEcon();
+  if(paused)togglePause(true);
+  hideTooltip();
+  saveRecord(S.difficulty, S.day, S.kills);
+  updateRecordsUI();
+}
 function gameOver(){
   if(S.over)return;
   S.over=true;
   S.coreHP=0;
   playSound("boom");
+  const lt=document.getElementById("lose-title");
+  if(lt){lt.textContent="БАЗА ПАЛА";lt.classList.add("red");lt.classList.remove("win");}
   document.getElementById("lose-days").textContent=S.day-1;
   document.getElementById("lose-kills").textContent=S.kills;
   document.getElementById("lose-diff").textContent=DIFFICULTY[S.difficulty].name;
   document.getElementById("lose").classList.remove("hide");
   if(treeOpen)closeTree();
   if(tradePostOpen)closeTradePanel();
+  if(econOpen)closeEcon();
   if(paused)togglePause(true);
   hideTooltip();
   saveRecord(S.difficulty, S.day-1, S.kills);
@@ -4763,6 +6245,10 @@ function loop(ts){
     lastTradeRefresh=ts;
     renderTradePanel();
   }
+  if(econOpen&&!S.over&&!econHover&&ts-lastEconRefresh>800){
+    lastEconRefresh=ts;
+    renderEcon();
+  }
   if(ts-lastHudUpdate>100){
     updateHUD();
     lastHudUpdate=ts;
@@ -4783,6 +6269,10 @@ function startGame(){
     tradeSelRes="wood";
     tradeSelQty=10;
     tradeHover=false;
+    econOpen=false;
+    econHover=false;
+    econTab="overview";
+    if(econEl)econEl.classList.add("hide");
     activeTab="eco";
     selectedTechId=null;
     btnPause.innerHTML=SVG.pause;
@@ -4858,6 +6348,7 @@ document.getElementById("btn-lose-menu").addEventListener("click",()=>{
   updateRecordsUI();
 });
 
+initResChips();
 renderTabs();
 renderItems();
 initTree();
